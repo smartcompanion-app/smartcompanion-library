@@ -62,9 +62,9 @@
   },
   "devDependencies": {
     "@capacitor/core": "^8.6.2",
-    "@ionic/core": "^9.0.13",
+    "@ionic/core": "^9.0.15",
     "@smartcompanion/data": "^2.2.0",
     "@smartcompanion/native-audio-player": "^2.0.0",
-    "@types/react": "^19.3.0"
+    "@types/react": "^19.3.3"
   }
 }

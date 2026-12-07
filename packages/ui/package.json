@@ -85,8 +85,8 @@
     "build-storybook": "rm -rf dist/components && STORYBOOK=true storybook build"
   },
   "dependencies": {
-    "maplibre-gl": "6.19.0",
-    "swiper": "^14.4.0"
+    "maplibre-gl": "6.21.0",
+    "swiper": "^14.5.0"
   },
   "peerDependencies": {
     "@smartcompanion/data": "^2.0.0",
@@ -98,13 +98,13 @@
     }
   },
   "devDependencies": {
-    "@ionic/core": "^9.0.13",
+    "@ionic/core": "^9.0.15",
     "@smartcompanion/data": "^2.2.0",
     "@smartcompanion/services": "^2.2.0",
-    "@stencil/core": "^4.45.5",
+    "@stencil/core": "^4.45.6",
     "@stencil/storybook-plugin": "^0.7.1",
     "@stencil/vitest": "^1.16.2",
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@vitest/browser-playwright": "^5.1.1",
     "axe-core": "^4.14.1",
     "storybook": "^10.6.8"

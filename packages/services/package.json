@@ -61,7 +61,7 @@
     "@smartcompanion/native-audio-player": "^2.0.0"
   },
   "devDependencies": {
-    "@capacitor/core": "^8.6.2",
+    "@capacitor/core": "^9.0.0",
     "@ionic/core": "^9.0.15",
     "@smartcompanion/data": "^2.2.0",
     "@smartcompanion/native-audio-player": "^2.0.0",

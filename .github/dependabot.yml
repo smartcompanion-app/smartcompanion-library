@@ -35,10 +35,12 @@ updates:
       # Held back deliberately: @docusaurus/theme-mermaid declares
       # `peer @mermaid-js/layout-elk@"^0.1.9"` and ships mermaid 11, while
       # layout-elk 1.x needs mermaid 12. npm then nests 1.x where the theme
-      # cannot find it, and ELK layout silently switches off (#163). Drop this
-      # rule once the theme widens that range.
+      # cannot find it, and ELK layout silently switches off (#163). On 0.x a
+      # minor is just as incompatible -- 0.2.x falls outside ^0.1.9 too (#170)
+      # -- so only patches come through. Drop this rule once the theme widens
+      # that range.
       - dependency-name: '@mermaid-js/layout-elk'
-        update-types: [version-update:semver-major]
+        update-types: [version-update:semver-major, version-update:semver-minor]
 
   - package-ecosystem: github-actions
     directory: /

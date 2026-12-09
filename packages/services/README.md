@@ -15,7 +15,7 @@ Requires Node 22 or newer, and these peers:
 ```
 @smartcompanion/data                ^2.0.0
 @smartcompanion/native-audio-player ^2.0.0
-@capacitor/core                     ^8.3.1
+@capacitor/core                     ^8.3.1 || ^9.0.0
 @ionic/core                         ^9.0.0
 ```
 

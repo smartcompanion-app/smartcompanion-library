@@ -1,5 +1,11 @@
 # @smartcompanion/services
 
+## 2.3.0
+
+### Minor Changes
+
+- [#175](https://github.com/smartcompanion-app/smartcompanion-library/pull/175) [`f8c6f7c`](https://github.com/smartcompanion-app/smartcompanion-library/commit/f8c6f7c5d19169e06d399dc9c784b5694dea97b9) Thanks [@stefanhuber](https://github.com/stefanhuber)! - Accept Capacitor 9: the peer range on `@capacitor/core` is now `^8.3.1 || ^9.0.0`, so an app can move to Capacitor 9 without a peer conflict. Apps on Capacitor 8 need no change.
+
 ## 2.2.0
 
 ### Minor Changes

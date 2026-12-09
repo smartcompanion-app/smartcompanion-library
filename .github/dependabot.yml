@@ -42,6 +42,19 @@ updates:
       - dependency-name: '@mermaid-js/layout-elk'
         update-types: [version-update:semver-major, version-update:semver-minor]
 
+      # Held back deliberately: @stencil/storybook-plugin 0.7.1 declares
+      # `peer storybook@"^10.0.0"` and brings its own @storybook/html and
+      # builder-vite 10, so Storybook 11 installs a second Storybook beside it
+      # (#174). The plugin's only Storybook 11 release is a pre-release that
+      # needs Stencil 5. eslint-plugin-storybook follows Storybook's major
+      # (#172). Drop this rule once the plugin supports 11 in a stable release.
+      - dependency-name: storybook
+        update-types: [version-update:semver-major]
+      - dependency-name: '@storybook/*'
+        update-types: [version-update:semver-major]
+      - dependency-name: eslint-plugin-storybook
+        update-types: [version-update:semver-major]
+
   - package-ecosystem: github-actions
     directory: /
     schedule:

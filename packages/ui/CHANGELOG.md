@@ -1,5 +1,11 @@
 # @smartcompanion/ui
 
+## 2.3.0
+
+### Patch Changes
+
+- [#168](https://github.com/smartcompanion-app/smartcompanion-library/pull/168) [`f5ced3d`](https://github.com/smartcompanion-app/smartcompanion-library/commit/f5ced3dcdedf63cd70b1b2e9d6304eb1fff3eda7) Thanks [@stefanhuber](https://github.com/stefanhuber)! - Update maplibre-gl to 6.21.0, with the matching worker shipped with `sc-page-map`, and swiper to 14.5.0. Among maplibre-gl's fixes are a click on the map that did not fire on iOS, and a map removed after a lost WebGL context staying in memory.
+
 ## 2.2.0
 
 ### Minor Changes

@@ -6,7 +6,7 @@
 npm install @smartcompanion/services
 ```
 
-Peer dependencies: `@smartcompanion/data` 2, `@smartcompanion/native-audio-player` 2, `@capacitor/core` 8 or 9, `@ionic/core` 9.
+Peer dependencies: `@smartcompanion/data` 2, `@smartcompanion/native-audio-player` 2 or 3, `@capacitor/core` 8 or 9, `@ionic/core` 9.
 
 ## The facade
 

@@ -1,5 +1,11 @@
 # @smartcompanion/services
 
+## 2.4.0
+
+### Minor Changes
+
+- [#178](https://github.com/smartcompanion-app/smartcompanion-library/pull/178) [`752c129`](https://github.com/smartcompanion-app/smartcompanion-library/commit/752c129ad20e971398d202c17b05c590aeffecfc) Thanks [@stefanhuber](https://github.com/stefanhuber)! - Accept `@smartcompanion/native-audio-player` 3: the peer range is now `^2.0.0 || ^3.0.0`. Its JavaScript API is unchanged; 3.x is the plugin for Capacitor 9, while apps on Capacitor 8 stay on 2.x.
+
 ## 2.3.0
 
 ### Minor Changes

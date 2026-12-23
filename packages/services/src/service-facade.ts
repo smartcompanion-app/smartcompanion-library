@@ -6,6 +6,7 @@ import {
   Language,
   LanguageService,
   LoadService,
+  MapService,
   OfflineLoadService,
   OnlineLoadService,
   PinService,
@@ -36,6 +37,7 @@ export class ServiceFacade {
   protected textService?: TextService;
   protected stationService?: StationService;
   protected tourService?: TourService;
+  protected mapService?: MapService;
   protected routingService?: RoutingService;
   protected menuService?: MenuService;
 
@@ -122,6 +124,10 @@ export class ServiceFacade {
 
   getTourService(): TourService {
     return (this.tourService ??= new TourService(this.storage, this.getAssetService(), this.getStationService()));
+  }
+
+  getMapService(): MapService {
+    return (this.mapService ??= new MapService(this.storage, this.getAssetService()));
   }
 
   getRoutingService(): RoutingService {

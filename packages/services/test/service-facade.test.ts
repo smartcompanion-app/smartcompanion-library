@@ -37,3 +37,13 @@ test("should return null for pending route if none exists", () => {
   const route = serviceFacade.getPendingRoute();
   expect(route).toBeNull();
 });
+
+test("map service resolves the map's asset through the facade's resolveUrl", async () => {
+  const storage = new MemoryStorage();
+  storage.set('map', { asset: 'map', bounds: { north: 2, south: 1, east: 4, west: 3 } });
+  storage.set('asset-map', { id: 'map', filename: 'map-1.pmtiles', externalUrl: 'https://example.org/assets/map-1.pmtiles' });
+  const facade = new ServiceFacade(storage, async asset => ({ webUrl: `local://${asset.filename}`, fileUrl: `file://${asset.filename}` }));
+
+  expect(facade.getMapService()).toBe(facade.getMapService());
+  expect((await facade.getMapService().getMap())?.asset.internalWebUrl).toBe('local://map-1.pmtiles');
+});

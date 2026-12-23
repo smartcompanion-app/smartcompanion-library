@@ -26,3 +26,7 @@ export * from './text/text-updater.js';
 export * from './tour/tour.js';
 export * from './tour/tour-service.js';
 export * from './tour/tour-updater.js';
+
+export * from './map/guide-map.js';
+export * from './map/map-service.js';
+export * from './map/map-updater.js';

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-23T22:13:46",
+  "timestamp": "2026-12-23T17:12:46",
   "compiler": {
     "name": "@stencil/core",
     "version": "4.45.5",
@@ -628,16 +628,16 @@
         },
         {
           "name": "facade",
-          "type": "Translator & { getMenuService(): Menu; getRoutingService(): Router; getTourService(): TourSource; getStationService(): StationSource; }",
+          "type": "Translator & { getMenuService(): Menu; getRoutingService(): Router; getTourService(): TourSource; getStationService(): StationSource; } & { getMapService?(): MapSource; }",
           "complexType": {
-            "original": "StationListFacade",
-            "resolved": "Translator & { getMenuService(): Menu; getRoutingService(): Router; getTourService(): TourSource; getStationService(): StationSource; }",
+            "original": "PageMapFacade",
+            "resolved": "Translator & { getMenuService(): Menu; getRoutingService(): Router; getTourService(): TourSource; getStationService(): StationSource; } & { getMapService?(): MapSource; }",
             "references": {
-              "StationListFacade": {
+              "PageMapFacade": {
                 "location": "import",
                 "path": "../../contracts",
-                "id": "src/contracts/index.ts::StationListFacade",
-                "referenceLocation": "StationListFacade"
+                "id": "src/contracts/index.ts::PageMapFacade",
+                "referenceLocation": "PageMapFacade"
               }
             }
           },
@@ -647,7 +647,7 @@
           "docsTags": [],
           "values": [
             {
-              "type": "Translator & { getMenuService(): Menu; getRoutingService(): Router; getTourService(): TourSource; getStationService(): StationSource; }"
+              "type": "Translator & { getMenuService(): Menu; getRoutingService(): Router; getTourService(): TourSource; getStationService(): StationSource; } & { getMapService?(): MapSource; }"
             }
           ],
           "optional": false,
@@ -700,7 +700,7 @@
           "mutable": false,
           "attr": "map-attribution",
           "reflectToAttr": false,
-          "docs": "Map attribution for the map",
+          "docs": "Map attribution for the map; the map of the data brings its own",
           "docsTags": [
             {
               "name": "default",
@@ -720,10 +720,10 @@
         },
         {
           "name": "mapBounds",
-          "type": "number[]",
+          "type": "number[] | undefined",
           "complexType": {
             "original": "Array<number>",
-            "resolved": "number[]",
+            "resolved": "number[] | undefined",
             "references": {
               "Array": {
                 "location": "global",
@@ -733,15 +733,18 @@
           },
           "mutable": false,
           "reflectToAttr": false,
-          "docs": "Map bounds for the map in top left Lat/Lng, bottom right Lat/Lng",
+          "docs": "Map bounds for the map in top left Lat/Lng, bottom right Lat/Lng.\nRequired with mapStyleUrl or tileUrlTemplate; the map of the data has its own.",
           "docsTags": [],
           "values": [
             {
               "type": "number[]"
+            },
+            {
+              "type": "undefined"
             }
           ],
-          "optional": false,
-          "required": true,
+          "optional": true,
+          "required": false,
           "getter": false,
           "setter": false
         },
@@ -756,7 +759,7 @@
           "mutable": false,
           "attr": "map-style-url",
           "reflectToAttr": false,
-          "docs": "Map style URL for vector maps, e.g., 'https://demotiles.maplibre.org/style.json'.\nProvide either this or tileUrlTemplate; one of the two must be set.",
+          "docs": "Map style URL for vector maps, e.g., 'https://demotiles.maplibre.org/style.json'.\nTakes precedence over the map of the data. Without this, tileUrlTemplate or\na map in the data, the page has nothing to show.",
           "docsTags": [
             {
               "name": "default",
@@ -788,7 +791,7 @@
           "mutable": false,
           "attr": "tile-url-template",
           "reflectToAttr": false,
-          "docs": "Raster map tiles URL fallback, e.g., 'assets/map/{z}/{y}/{x}.jpeg'.\nProvide either this or mapStyleUrl; one of the two must be set.",
+          "docs": "Raster map tiles URL, e.g., 'assets/map/{z}/{y}/{x}.jpeg'.\nTakes precedence over the map of the data.",
           "docsTags": [
             {
               "name": "default",
@@ -2538,8 +2541,8 @@
       "docstring": "",
       "path": "src/contracts/index.ts"
     },
-    "src/contracts/index.ts::StationListFacade": {
-      "declaration": "export type StationListFacade = Translator & {\n  getMenuService(): Menu;\n  getRoutingService(): Router;\n  getTourService(): TourSource;\n  getStationService(): StationSource;\n};",
+    "src/contracts/index.ts::PageMapFacade": {
+      "declaration": "export type PageMapFacade = StationListFacade & {\n  getMapService?(): MapSource;\n};",
       "docstring": "",
       "path": "src/contracts/index.ts"
     },
@@ -2550,6 +2553,11 @@
     },
     "src/contracts/index.ts::PagePinFacade": {
       "declaration": "export type PagePinFacade = Translator & {\n  getMenuService(): Menu;\n  getRoutingService(): Router;\n  getPinService(): PinValidator;\n};",
+      "docstring": "",
+      "path": "src/contracts/index.ts"
+    },
+    "src/contracts/index.ts::StationListFacade": {
+      "declaration": "export type StationListFacade = Translator & {\n  getMenuService(): Menu;\n  getRoutingService(): Router;\n  getTourService(): TourSource;\n  getStationService(): StationSource;\n};",
       "docstring": "",
       "path": "src/contracts/index.ts"
     },

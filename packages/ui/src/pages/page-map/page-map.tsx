@@ -1,11 +1,23 @@
 import { Component, Prop, Host, getAssetPath, h } from '@stencil/core';
 // maplibre-gl 6 dropped its default export, so the classes are named imports.
 // They double as the types, which is why there is no separate `import type`.
-import { AttributionControl, Map as MapLibreMap, Marker as MapLibreMarker, getWorkerUrl, setWorkerUrl } from 'maplibre-gl';
-import { StationListFacade } from '../../contracts';
-import { Station } from '@smartcompanion/data';
+import { AttributionControl, Map as MapLibreMap, MapOptions, Marker as MapLibreMarker, StyleSpecification, addProtocol, getWorkerUrl, setWorkerUrl } from 'maplibre-gl';
+import { PageMapFacade } from '../../contracts';
+import { Asset, Station } from '@smartcompanion/data';
 import { getMenuButton, getStations, openStation } from '../../utils';
-import { createStationMarkerElement, getMapBounds, getMapCenter, getMapStyle } from './page-map-utils.js';
+import {
+  EMPTY_STYLE,
+  createStationMarkerElement,
+  getMapArchiveStyle,
+  getMapBounds,
+  getMapCenter,
+  getMapStyle,
+  getStyleFileRequest,
+  prepareMapStyle,
+  toMapBoundsArray,
+} from './page-map-utils.js';
+import { getMapArchiveProtocol, openMapArchive } from './map-archive.js';
+import { Header, TileType } from 'pmtiles';
 
 /**
  * Points maplibre at the worker shipped with this component.
@@ -37,6 +49,7 @@ export class PageMap {
   protected map!: MapLibreMap;
   private markers: MapLibreMarker[] = [];
   private mapContainer!: HTMLDivElement;
+  private disconnected = false;
 
   /**
    * Background color of the header toolbar, either 'primary' or 'secondary' (default: 'primary')
@@ -62,29 +75,31 @@ export class PageMap {
   @Prop() tourId: string | null = null;
 
   /**
-   * Map bounds for the map in top left Lat/Lng, bottom right Lat/Lng
+   * Map bounds for the map in top left Lat/Lng, bottom right Lat/Lng.
+   * Required with mapStyleUrl or tileUrlTemplate; the map of the data has its own.
    */
-  @Prop() mapBounds!: Array<number>;
+  @Prop() mapBounds?: Array<number>;
 
   /**
    * Map style URL for vector maps, e.g., 'https://demotiles.maplibre.org/style.json'.
-   * Provide either this or tileUrlTemplate; one of the two must be set.
+   * Takes precedence over the map of the data. Without this, tileUrlTemplate or
+   * a map in the data, the page has nothing to show.
    */
   @Prop() mapStyleUrl: string | null = null;
 
   /**
-   * Raster map tiles URL fallback, e.g., 'assets/map/{z}/{y}/{x}.jpeg'.
-   * Provide either this or mapStyleUrl; one of the two must be set.
+   * Raster map tiles URL, e.g., 'assets/map/{z}/{y}/{x}.jpeg'.
+   * Takes precedence over the map of the data.
    */
   @Prop() tileUrlTemplate: string | null = null;
 
   /**
-   * Map attribution for the map
+   * Map attribution for the map; the map of the data brings its own
    */
   @Prop() mapAttribution: string = '';
 
   /** The service facade instance */
-  @Prop() facade!: StationListFacade;
+  @Prop() facade!: PageMapFacade;
 
   async componentWillLoad() {
     await this.facade.getMenuService().enable();
@@ -93,27 +108,117 @@ export class PageMap {
   async componentDidLoad() {
     useBundledWorker();
 
+    const { attribution, ...options } = await this.getMapOptions();
+
+    // the page may have been left while the map of the data was read
+    if (this.disconnected) {
+      return;
+    }
+
     this.map = new MapLibreMap({
+      ...options,
       attributionControl: false,
-      center: getMapCenter(this.mapBounds),
       container: this.mapContainer,
-      maxBounds: getMapBounds(this.mapBounds),
-      maxZoom: 18,
-      minZoom: 17,
-      style: getMapStyle(this.mapStyleUrl, this.tileUrlTemplate, this.mapAttribution),
-      zoom: 17,
       dragRotate: false,
       pitchWithRotate: false,
       touchPitch: false,
     });
 
     this.map.touchZoomRotate.disableRotation();
-    this.map.addControl(new AttributionControl({ customAttribution: this.mapAttribution, compact: false }));
+    this.map.addControl(new AttributionControl({ customAttribution: attribution, compact: false }));
 
     await this.stationMarkers();
   }
 
+  /**
+   * The map given by the props, or else the map of the data: a PMTiles archive,
+   * read from the device if it was downloaded for offline use.
+   */
+  private async getMapOptions(): Promise<
+    Pick<MapOptions, 'bounds' | 'center' | 'maxBounds' | 'maxZoom' | 'minZoom' | 'style' | 'transformRequest' | 'zoom'> & { attribution: string }
+  > {
+    if (this.mapStyleUrl !== null || this.tileUrlTemplate !== null) {
+      if (this.mapBounds === undefined) {
+        throw new Error('PageMap requires mapBounds with mapStyleUrl or tileUrlTemplate');
+      }
+
+      return {
+        attribution: this.mapAttribution,
+        center: getMapCenter(this.mapBounds),
+        maxBounds: getMapBounds(this.mapBounds),
+        maxZoom: 18,
+        minZoom: 17,
+        style: getMapStyle(this.mapStyleUrl, this.tileUrlTemplate, this.mapAttribution),
+        zoom: 17,
+      };
+    }
+
+    const map = await this.facade.getMapService?.().getMap();
+
+    if (!map) {
+      throw new Error('PageMap requires mapStyleUrl, tileUrlTemplate or a map in the data');
+    }
+
+    const url = map.asset.internalWebUrl || map.asset.externalUrl;
+    const archive = await openMapArchive(
+      getMapArchiveProtocol((name, protocol) => addProtocol(name, protocol.tile)),
+      url,
+    );
+    const mapBounds = toMapBoundsArray(map.bounds);
+    const attribution = map.attribution ?? this.mapAttribution;
+    let header: Header | undefined;
+
+    try {
+      header = await archive.getHeader();
+    } catch (error) {
+      // without its header the archive cannot be read: the map shows the stations on a blank background
+      console.error('could not read the map', url, error);
+    }
+
+    const minZoom = map.minZoom ?? header?.minZoom;
+    const maxZoom = map.maxZoom ?? header?.maxZoom;
+    let style: StyleSpecification = getMapArchiveStyle(url, attribution);
+
+    if (map.style) {
+      style = await this.getStyleOfData(map.style, url);
+    } else if (header?.tileType === TileType.Mvt) {
+      console.error('a vector map needs a style in the data', url);
+      style = EMPTY_STYLE;
+    }
+
+    return {
+      attribution,
+      // with no zoom levels known, the view fits the bounds
+      ...(minZoom === undefined ? { bounds: getMapBounds(mapBounds) } : { center: getMapCenter(mapBounds), zoom: minZoom }),
+      maxBounds: getMapBounds(mapBounds),
+      maxZoom,
+      minZoom,
+      style,
+      transformRequest: getStyleFileRequest(map.styleFiles ?? [], window.location.href),
+    };
+  }
+
+  /**
+   * The style of the data, read from the device once downloaded; a style that
+   * cannot be read leaves the map blank, with the stations on it.
+   */
+  private async getStyleOfData(styleAsset: Asset, archiveUrl: string): Promise<StyleSpecification> {
+    const styleUrl = styleAsset.internalWebUrl || styleAsset.externalUrl;
+
+    try {
+      const response = await fetch(styleUrl);
+      if (!response.ok) {
+        throw new Error(`Bad response code: ${response.status}`);
+      }
+      return prepareMapStyle((await response.json()) as StyleSpecification, archiveUrl, new URL(styleAsset.externalUrl, window.location.href).href);
+    } catch (error) {
+      console.error('could not read the map style', styleUrl, error);
+      return EMPTY_STYLE;
+    }
+  }
+
   disconnectedCallback() {
+    this.disconnected = true;
     for (const marker of this.markers) {
       marker.remove();
     }

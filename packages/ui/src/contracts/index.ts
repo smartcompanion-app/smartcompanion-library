@@ -1,6 +1,7 @@
 import { AudioPlayer } from './audio-player';
 import { LanguageSwitcher } from './language-switcher';
 import { Loader } from './loader';
+import { MapSource } from './map-source';
 import { Menu } from './menu';
 import { PinValidator } from './pin-validator';
 import { Router } from './router';
@@ -11,6 +12,7 @@ import { Translator } from './translator';
 export * from './audio-player';
 export * from './language-switcher';
 export * from './loader';
+export * from './map-source';
 export * from './menu';
 export * from './pin-validator';
 export * from './router';
@@ -60,6 +62,14 @@ export type StationListFacade = Translator & {
   getRoutingService(): Router;
   getTourService(): TourSource;
   getStationService(): StationSource;
+};
+
+/**
+ * page-map shows the map of the data if the facade offers one. Optional, so
+ * that a facade made for StationListFacade keeps working with page-map.
+ */
+export type PageMapFacade = StationListFacade & {
+  getMapService?(): MapSource;
 };
 
 /** Facade slice needed by the audioPlayerComponent mixin */

@@ -5,8 +5,8 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
-import { PageErrorFacade, PageLanguageFacade, PageLoadingFacade, PageMultiAudioStationFacade, PagePinFacade, PageStationFacade, PageTourListFacade, StationListFacade } from "./contracts";
-export { PageErrorFacade, PageLanguageFacade, PageLoadingFacade, PageMultiAudioStationFacade, PagePinFacade, PageStationFacade, PageTourListFacade, StationListFacade } from "./contracts";
+import { PageErrorFacade, PageLanguageFacade, PageLoadingFacade, PageMapFacade, PageMultiAudioStationFacade, PagePinFacade, PageStationFacade, PageTourListFacade, StationListFacade } from "./contracts";
+export { PageErrorFacade, PageLanguageFacade, PageLoadingFacade, PageMapFacade, PageMultiAudioStationFacade, PagePinFacade, PageStationFacade, PageTourListFacade, StationListFacade } from "./contracts";
 export namespace Components {
     interface ScImageSlideshow {
         /**
@@ -89,28 +89,28 @@ export namespace Components {
         /**
           * The service facade instance
          */
-        "facade": StationListFacade;
+        "facade": PageMapFacade;
         /**
           * Background color of the header toolbar, either 'primary' or 'secondary' (default: 'primary')
           * @default 'primary'
          */
         "headerBackgroundColor": 'primary' | 'secondary';
         /**
-          * Map attribution for the map
+          * Map attribution for the map; the map of the data brings its own
           * @default ''
          */
         "mapAttribution": string;
         /**
-          * Map bounds for the map in top left Lat/Lng, bottom right Lat/Lng
+          * Map bounds for the map in top left Lat/Lng, bottom right Lat/Lng. Required with mapStyleUrl or tileUrlTemplate; the map of the data has its own.
          */
-        "mapBounds": Array<number>;
+        "mapBounds"?: Array<number>;
         /**
-          * Map style URL for vector maps, e.g., 'https://demotiles.maplibre.org/style.json'. Provide either this or tileUrlTemplate; one of the two must be set.
+          * Map style URL for vector maps, e.g., 'https://demotiles.maplibre.org/style.json'. Takes precedence over the map of the data. Without this, tileUrlTemplate or a map in the data, the page has nothing to show.
           * @default null
          */
         "mapStyleUrl": string | null;
         /**
-          * Raster map tiles URL fallback, e.g., 'assets/map/{z}/{y}/{x}.jpeg'. Provide either this or mapStyleUrl; one of the two must be set.
+          * Raster map tiles URL, e.g., 'assets/map/{z}/{y}/{x}.jpeg'. Takes precedence over the map of the data.
           * @default null
          */
         "tileUrlTemplate": string | null;
@@ -598,28 +598,28 @@ declare namespace LocalJSX {
         /**
           * The service facade instance
          */
-        "facade": StationListFacade;
+        "facade": PageMapFacade;
         /**
           * Background color of the header toolbar, either 'primary' or 'secondary' (default: 'primary')
           * @default 'primary'
          */
         "headerBackgroundColor"?: 'primary' | 'secondary';
         /**
-          * Map attribution for the map
+          * Map attribution for the map; the map of the data brings its own
           * @default ''
          */
         "mapAttribution"?: string;
         /**
-          * Map bounds for the map in top left Lat/Lng, bottom right Lat/Lng
+          * Map bounds for the map in top left Lat/Lng, bottom right Lat/Lng. Required with mapStyleUrl or tileUrlTemplate; the map of the data has its own.
          */
-        "mapBounds": Array<number>;
+        "mapBounds"?: Array<number>;
         /**
-          * Map style URL for vector maps, e.g., 'https://demotiles.maplibre.org/style.json'. Provide either this or tileUrlTemplate; one of the two must be set.
+          * Map style URL for vector maps, e.g., 'https://demotiles.maplibre.org/style.json'. Takes precedence over the map of the data. Without this, tileUrlTemplate or a map in the data, the page has nothing to show.
           * @default null
          */
         "mapStyleUrl"?: string | null;
         /**
-          * Raster map tiles URL fallback, e.g., 'assets/map/{z}/{y}/{x}.jpeg'. Provide either this or mapStyleUrl; one of the two must be set.
+          * Raster map tiles URL, e.g., 'assets/map/{z}/{y}/{x}.jpeg'. Takes precedence over the map of the data.
           * @default null
          */
         "tileUrlTemplate"?: string | null;

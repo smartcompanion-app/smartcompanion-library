@@ -5,6 +5,7 @@ import {
   PageErrorFacade,
   PageLanguageFacade,
   PageLoadingFacade,
+  PageMapFacade,
   PageMultiAudioStationFacade,
   PagePinFacade,
   PageStationFacade,
@@ -25,6 +26,8 @@ const _pageLoading: PageLoadingFacade = facade;
 const _pagePin: PagePinFacade = facade;
 const _pageTourList: PageTourListFacade = facade;
 const _stationList: StationListFacade = facade;
+// getMapService is optional in the contract, so that other facades keep working; the ServiceFacade has it.
+const _pageMap: Required<PageMapFacade> = facade;
 const _pageStation: PageStationFacade = facade;
 const _pageMultiAudioStation: PageMultiAudioStationFacade = facade;
 const _audioPlayer: AudioPlayerFacade = facade;
@@ -36,6 +39,7 @@ test('ServiceFacade satisfies all page facade contracts', () => {
   expect(_pagePin).toBe(facade);
   expect(_pageTourList).toBe(facade);
   expect(_stationList).toBe(facade);
+  expect(_pageMap).toBe(facade);
   expect(_pageStation).toBe(facade);
   expect(_pageMultiAudioStation).toBe(facade);
   expect(_audioPlayer).toBe(facade);

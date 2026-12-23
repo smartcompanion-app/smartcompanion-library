@@ -33,7 +33,7 @@ Using the audio player or the load service before registering one throws an erro
 
 | Group | Methods |
 | --- | --- |
-| Domain services | `getStationService()`, `getTourService()`, `getAssetService()`, `getTextService()`, `getLanguageService()`, `getPinService()`, `getServerService()`, `getShareService()`, `getStorage()` |
+| Domain services | `getStationService()`, `getTourService()`, `getAssetService()`, `getTextService()`, `getLanguageService()`, `getPinService()`, `getServerService()`, `getShareService()`, `getMapService()`, `getStorage()` |
 | App services | `getAudioPlayerService()`, `getMenuService()`, `getRoutingService()`, `getLoadService()` |
 | Language | `changeLanguage(code)`, `getLanguages()` |
 | Texts | `__(key)` |

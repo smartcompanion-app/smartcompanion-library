@@ -12,8 +12,8 @@ Most apps never construct these classes themselves: [`ServiceFacade`](./services
 
 | Area | Contents |
 | --- | --- |
-| Models | `Station`, `Tour`, `Asset`, `Language`, `Text` |
-| Domain services | `StationService`, `TourService`, `AssetService`, `LanguageService`, `TextService`, `PinService`, `ServerService`, `ShareService` |
+| Models | `Station`, `Tour`, `Asset`, `Language`, `Text`, `GuideMap`, `ResolvedGuideMap` |
+| Domain services | `StationService`, `TourService`, `AssetService`, `LanguageService`, `TextService`, `PinService`, `ServerService`, `ShareService`, `MapService` |
 | Storage | The `Storage` interface, with `BrowserStorage` and `MemoryStorage` |
 | Loading | `LoadService`, with `OnlineLoadService` and `OfflineLoadService` |
 | Files | `FileUpdater` and `FileMatcher`, which the offline service uses to download what is missing and remove what is no longer listed |

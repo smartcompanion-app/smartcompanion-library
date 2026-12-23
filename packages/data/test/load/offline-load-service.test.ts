@@ -2,7 +2,7 @@ import { describe, test, beforeEach, expect, vi, Mock, Mocked } from 'vitest';
 import { OfflineLoadService } from '../../src/load/offline-load-service';
 import { MemoryStorage } from '../../src/storage';
 import { AssetService, Asset, LanguageService, PinService } from '../../src/domain';
-import { Updater } from '../../src/update';
+import { DataUpdater, Updater } from '../../src/update';
 
 describe('offline load service', () => {
   let downloadDataFn: Mock<() => Promise<any>>;
@@ -261,6 +261,67 @@ describe('offline load service', () => {
       expect(await offlineLoadService.load()).toBe('home');
       expect(languageService.getCurrentLanguage()).toBe('en');
       expect(memoryStorage.get('language')).toBe('en');
+    });
+  });
+  describe('with a map in the data', () => {
+    const data = (checksum: string, withMap: boolean) => ({
+      checksum,
+      languages: [{ language: 'de', title: 'Deutsch' }],
+      texts: [],
+      stations: [],
+      assets: [
+        { id: 'i1', filename: 'i1.jpg', externalUrl: 'https://example.org/assets/i1.jpg' },
+        { id: 'a1', language: 'de', filename: 'a1.mp3', externalUrl: 'https://example.org/assets/a1.mp3' },
+        ...(withMap ? [{ id: 'map', filename: 'map-1.pmtiles', externalUrl: 'https://example.org/assets/map-1.pmtiles' }] : []),
+      ],
+      ...(withMap ? { map: { asset: 'map', bounds: { north: 2, south: 1, east: 4, west: 3 } } } : {}),
+    });
+
+    // The real updater: the map reaches the download only through the assets it stores.
+    const createWithDataUpdater = () => {
+      const languageService = new LanguageService(memoryStorage);
+      const pinService = new PinService(memoryStorage);
+      const assetService = new AssetService(memoryStorage, async (asset: Asset) => ({ webUrl: asset.externalUrl, fileUrl: asset.externalUrl }));
+      return new OfflineLoadService(downloadDataFn, downloadFileFn, removeFn, saveFn, listFn, new DataUpdater(memoryStorage), memoryStorage, languageService, pinService, assetService);
+    };
+
+    beforeEach(() => {
+      downloadFileFn.mockResolvedValue('content');
+    });
+
+    test('downloads the map with the other files', async () => {
+      downloadDataFn.mockResolvedValue(data('1', true));
+      listFn.mockResolvedValue([]);
+
+      expect(await createWithDataUpdater().load()).toBe('home');
+      expect(downloadFileFn.mock.calls.flat()).toEqual(['https://example.org/assets/i1.jpg', 'https://example.org/assets/a1.mp3', 'https://example.org/assets/map-1.pmtiles']);
+      expect(saveFn).toHaveBeenCalledWith('map-1.pmtiles', 'content');
+    });
+
+    test('does not download the map again when it is on the device', async () => {
+      downloadDataFn.mockResolvedValue(data('1', true));
+      listFn.mockResolvedValue(['i1.jpg', 'a1.mp3', 'map-1.pmtiles']);
+
+      expect(await createWithDataUpdater().load()).toBe('home');
+      expect(downloadFileFn).not.toHaveBeenCalled();
+    });
+
+    test('removes the map file once the data has no map', async () => {
+      downloadDataFn.mockResolvedValue(data('2', false));
+      listFn.mockResolvedValue(['i1.jpg', 'a1.mp3', 'map-1.pmtiles']);
+      memoryStorage.set('map', { asset: 'map', bounds: { north: 2, south: 1, east: 4, west: 3 } });
+
+      expect(await createWithDataUpdater().load()).toBe('home');
+      expect(removeFn.mock.calls).toEqual([['map-1.pmtiles']]);
+      expect(memoryStorage.has('map')).toBe(false);
+    });
+
+    test('fails the first load when the map cannot be downloaded, like any other file', async () => {
+      downloadDataFn.mockResolvedValue(data('1', true));
+      listFn.mockResolvedValue(['i1.jpg', 'a1.mp3']);
+      downloadFileFn.mockRejectedValue(new Error('Network error'));
+
+      expect(await createWithDataUpdater().load()).toBe('error');
     });
   });
 });

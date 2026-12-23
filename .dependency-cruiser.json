@@ -10,10 +10,10 @@
     },
     {
       "name": "not-to-unresolvable",
-      "comment": "An import that does not resolve is reported with the bare specifier as its path, so it slips past every path-based rule below. Without this, importing a workspace package that is not a declared dependency would pass silently.",
+      "comment": "An import that does not resolve is reported with the bare specifier as its path, so it slips past every path-based rule below. Without this, importing a workspace package that is not a declared dependency would pass silently. vitest/browser is exempt: Vitest provides it as a virtual module in browser mode, and depcruise cannot resolve its exports entry.",
       "severity": "error",
       "from": {},
-      "to": { "couldNotResolve": true }
+      "to": { "couldNotResolve": true, "pathNot": "^vitest/browser$" }
     },
     {
       "name": "ui-shipped-no-services",

@@ -52,25 +52,25 @@ Three stations in three languages means nine entries in `stations`, sharing thei
 
 ## Working examples
 
-Two complete data files, in both schema versions:
+Two complete data files, in every schema version. From v1.2 on, Animals has a raster map of a fictional zoo, and Leon a vector map of the town with its style, fonts and icons:
 
-| Example | v1.0 | v1.1 |
-| --- | --- | --- |
-| *Animals* — three stations in German, English and Spanish | [data.json](https://smartcompanion-app.github.io/data-format/v1.0/animals/data.json) | [data.json](https://smartcompanion-app.github.io/data-format/v1.1/animals/data.json) |
-| *Leon* — a German-language walk through Bruck an der Großglocknerstraße | [data.json](https://smartcompanion-app.github.io/data-format/v1.0/leon/data.json) | [data.json](https://smartcompanion-app.github.io/data-format/v1.1/leon/data.json) |
+| Example | v1.0 | v1.1 | v1.2 |
+| --- | --- | --- | --- |
+| *Animals* — three stations in German, English and Spanish | [data.json](https://smartcompanion-app.github.io/data-format/v1.0/animals/data.json) | [data.json](https://smartcompanion-app.github.io/data-format/v1.1/animals/data.json) | [data.json](https://smartcompanion-app.github.io/data-format/v1.2/animals/data.json) |
+| *Leon* — a German-language walk through Bruck an der Großglocknerstraße | [data.json](https://smartcompanion-app.github.io/data-format/v1.0/leon/data.json) | [data.json](https://smartcompanion-app.github.io/data-format/v1.1/leon/data.json) | [data.json](https://smartcompanion-app.github.io/data-format/v1.2/leon/data.json) |
 
 Both are short, and worth reading end to end before you write your own.
 
 ## Validating your file
 
-The format is specified as a [JSON Schema](https://smartcompanion-app.github.io/data-format/v1.1/schema.json), so any schema validator checks your file. The easiest is your editor: map the schema to your `data.json` and errors show as you type. In VS Code that is the `json.schemas` setting:
+The format is specified as a [JSON Schema](https://smartcompanion-app.github.io/data-format/v1.2/schema.json), so any schema validator checks your file. The easiest is your editor: map the schema to your `data.json` and errors show as you type. In VS Code that is the `json.schemas` setting:
 
 ```json title=".vscode/settings.json"
 {
   "json.schemas": [
     {
       "fileMatch": ["customization/*/data/data.json"],
-      "url": "https://smartcompanion-app.github.io/data-format/v1.1/schema.json"
+      "url": "https://smartcompanion-app.github.io/data-format/v1.2/schema.json"
     }
   ]
 }
@@ -86,7 +86,7 @@ From the command line, with [`check-jsonschema`](https://github.com/python-jsons
 
 ```bash
 pipx run check-jsonschema \
-  --schemafile https://smartcompanion-app.github.io/data-format/v1.1/schema.json \
+  --schemafile https://smartcompanion-app.github.io/data-format/v1.2/schema.json \
   data.json
 ```
 

@@ -91,6 +91,26 @@ describe('test data updater', () => {
     expect(memoryStorage.has('tour-de-default-id')).toBe(false);
   });
 
+  test('the map is stored and removed once the data has none', async () => {
+    const languages = [{ language: 'de', title: 'Deutsch' }];
+    const map = { asset: 'map', bounds: { north: 2, south: 1, east: 4, west: 3 } };
+
+    await dataUpdater.update({ checksum: '1', assets: [], stations: [], languages, texts: [], map });
+    expect(memoryStorage.get('map')).toEqual(map);
+
+    await dataUpdater.update({ checksum: '2', assets: [], stations: [], languages, texts: [] });
+    expect(memoryStorage.has('map')).toBe(false);
+  });
+
+  test('a map left out is passed to its updater as null', async () => {
+    const mapUpdater = { update: vi.fn() };
+    dataUpdater.registerUpdater('map', mapUpdater);
+
+    await dataUpdater.update({ checksum: '1', assets: [], stations: [], languages: [], texts: [] });
+
+    expect(mapUpdater.update).toHaveBeenCalledWith(null);
+  });
+
   test('stations of a removed language are removed', async () => {
     const stationDe = { id: 's1', title: 'Station', language: 'de', images: [], audios: [] };
     const stationEn = { id: 's1', title: 'Station', language: 'en', images: [], audios: [] };

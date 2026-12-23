@@ -114,3 +114,15 @@ MapLibre draws in a web worker loaded from a file of its own, and that file cann
 `sc-page-map` points MapLibre at the shipped worker only if no worker URL is set yet, so an app that serves the worker itself and calls `setWorkerUrl()` first keeps its own.
 
 `maplibre-gl` is pinned to an exact version in the library, so the map code and the shipped worker always match.
+
+### The map of the data
+
+Without `mapStyleUrl` or `tileUrlTemplate`, `sc-page-map` asks the facade's `getMapService()` for the [`map`](../content/data-format.md#map) of the data and reads its PMTiles archive from the asset's `internalWebUrl` — the file on the device when it was downloaded, otherwise its `externalUrl`. The page facade declares `getMapService()` as optional, so a facade of an app's own that lacks it still works with props.
+
+The archive is read with **range requests**: only the parts holding the tiles on screen are fetched. Where a response holds the whole file instead — a service worker answering from its cache without a range plugin, or a file server without range support — the page falls back to fetching the file once and reading the tiles from memory. Both work offline; the fallback reads the whole archive each time the map opens, which suits a map of a few MB but not one of hundreds.
+
+An archive that cannot be read — offline, before it was downloaded — leaves the map blank, with the stations still on it, and is tried again the next time the map opens.
+
+A raster archive is drawn as it is. A vector archive is drawn with the style of the data: the page fetches the style from its asset, points its `pmtiles://` sources at the archive, and resolves relative glyphs and sprite against the style's `externalUrl`. MapLibre's `transformRequest` then sends a request for one of the map's `styleFiles` to that file's `internalWebUrl`, so fonts and icons come from the device once downloaded. The library ships no style, fonts or icons of its own.
+
+`pmtiles` is pinned to an exact version, like `maplibre-gl`.

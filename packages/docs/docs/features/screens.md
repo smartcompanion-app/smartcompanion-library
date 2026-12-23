@@ -113,10 +113,18 @@ Every page is in [Storybook](pathname:///storybook/) with its properties, and [U
 
 ### Map
 
-`sc-page-map` renders with [MapLibre GL](https://maplibre.org/). It needs `mapBounds` — the area to show, as top-left and bottom-right latitude/longitude — and **exactly one** of:
+`sc-page-map` renders with [MapLibre GL](https://maplibre.org/). It shows **the map of the data** — the [`map`](../content/data-format.md#map) in `data.json`, which works offline too — unless the route gives it one of its own with `mapBounds` — the area to show, as top-left and bottom-right latitude/longitude — and one of:
 
 - `mapStyleUrl` — a vector tile style URL
 - `tileUrlTemplate` — a raster `{z}/{y}/{x}` URL template, which may point at tiles shipped with the app, e.g. `assets/map/{z}/{y}/{x}.jpeg`
+
+These take precedence over the map of the data. With neither, the route needs no map properties:
+
+```tsx
+<ion-route url="/map" component="sc-page-map" componentProps={{ facade: serviceFacade }} beforeEnter={() => serviceFacade.canLoadRoute()} />
+```
+
+A map of its own looks like this:
 
 ```tsx
 <ion-route

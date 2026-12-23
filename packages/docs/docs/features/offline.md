@@ -64,6 +64,26 @@ The worker takes control of the page as soon as it is installed rather than wait
 
 Separately, the app's *offline load service* walks your asset list and fetches every file once, so that it is in the cache before the visitor needs it. That is the progress bar on the loading screen. It waits for the service worker to be in control first — otherwise the files would go past an uncontrolled page and never be cached — and proceeds after ten seconds regardless.
 
+### The map
+
+The [map of the data](../content/data-format.md#map) is an asset like the images, so the download includes it and the service worker caches it — as long as its URL contains `assets/`. So are the style of a vector map, its fonts and its icons.
+
+The map reads the archive with range requests. The service worker above answers them with the whole file, which the map handles by reading the file once into memory: fine for a map of a few MB. To answer the ranges from the cache instead, add the range plugin to the media route:
+
+```js title="src/sw.js"
+routing.registerRoute(
+  ({ request }) => request.url.match(/assets\/.+\..{2,}/),
+  new strategies.CacheFirst({
+    cacheName: 'assets-cache',
+    plugins: [new workbox.rangeRequests.RangeRequestsPlugin()],
+  }),
+);
+```
+
+The plugin answers a range only from a file cached whole, which the download takes care of: it fetches every file without a range. It answers the range requests browsers make for audio the same way.
+
+**Before a map goes into the data**, ship the app version that knows it. An app built with an older library downloads the archive too, as an asset without a language, and does nothing with it; an app that keeps its files on the device itself, rather than in the browser's cache, also has to list `.pmtiles` files — and for a vector map `.json` and `.pbf` — or it downloads them again on every start. Then change the `checksum` once more after the update is out: a device that already had the current data does not read it again, and would not learn of the map.
+
 ### What gets cached
 
 The download covers the audio in the visitor's language and every asset without a language — the images. Changing the language later downloads that language's audio.

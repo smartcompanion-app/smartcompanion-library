@@ -2,7 +2,8 @@
 
 The complete reference for the SmartCompanion data format. The normative source is the JSON Schema:
 
-- **v1.1** — <https://smartcompanion-app.github.io/data-format/v1.1/schema.json> (current)
+- **v1.2** — <https://smartcompanion-app.github.io/data-format/v1.2/schema.json> (current)
+- **v1.1** — <https://smartcompanion-app.github.io/data-format/v1.1/schema.json>
 - **v1.0** — <https://smartcompanion-app.github.io/data-format/v1.0/schema.json>
 
 The specification and its examples live in [`smartcompanion-app/data-format`](https://github.com/smartcompanion-app/data-format).
@@ -20,6 +21,7 @@ The schema is versioned `major.minor`.
 | --- | --- |
 | v1.0 | The core: `checksum`, `assets`, `stations`, `languages`, `texts`, plus optional `tours`, `pins` and `server`. |
 | v1.1 | The optional `share` attribute — a URL for recommending the guide. |
+| v1.2 | The optional `map` attribute — the guide's map, for offline use too. |
 
 There is no version field inside the file. A `v1.0` file is a valid `v1.1` file, so the app reads either.
 
@@ -38,6 +40,7 @@ The document is a single JSON object. `additionalProperties` is `false`: any key
 | [`pins`](#pins) | array | no | Four-digit access codes |
 | [`server`](#server) | array | no | Local server IPs for faster in-house downloads |
 | [`share`](#share) | string | no | URL offered in the share sheet *(v1.1)* |
+| [`map`](#map) | object | no | The guide's map *(v1.2)* |
 
 ---
 
@@ -240,6 +243,66 @@ Normally the public URL of your deployment. The menu item only appears when this
 
 ---
 
+## `map`
+
+*Added in v1.2.* Optional. The map `sc-page-map` shows: a [PMTiles](https://docs.protomaps.com/pmtiles/) archive, one file holding every tile, listed in `assets` like any other file. A raster archive (PNG or JPEG tiles) is drawn as it is. A vector archive is drawn with a [MapLibre style](https://maplibre.org/maplibre-style-spec/) that the data brings along, together with the fonts and icons the style loads.
+
+```json
+"assets": [
+  { "id": "map", "filename": "map-2026-12.pmtiles", "externalUrl": "https://example.org/assets/map-2026-12.pmtiles" }
+],
+"map": {
+  "asset": "map",
+  "bounds": { "north": 47.58308, "south": 47.578141, "east": 12.171476, "west": 12.166456 },
+  "minZoom": 17,
+  "maxZoom": 18,
+  "attribution": "© basemap.at"
+}
+```
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `asset` | string | **yes** | Id of the asset holding the archive. Leave `language` off that asset, so it is downloaded whatever the language. |
+| `bounds` | object | **yes** | The area visitors can move the map in: `north`, `south`, `east`, `west`, in decimal degrees |
+| `minZoom` | number | no | Lowest zoom level; the map opens at it. Defaults to the archive's lowest. |
+| `maxZoom` | number | no | Highest zoom level. Defaults to the archive's highest; above it, the last level's tiles are enlarged. |
+| `attribution` | string | no | Credit for the map, shown on it. HTML is allowed, e.g. `&copy;`. |
+| `style` | string | for a vector archive | Id of the asset holding the style (`style.json`) |
+| `styleFiles` | string[] | no | Ids of the assets the style loads: its glyphs and its sprite |
+
+A map that lacks `asset` or a complete `bounds` is ignored, with a warning in the console.
+
+### A vector map
+
+The style is an ordinary MapLibre style, with three rules:
+
+- **The archive** is a source whose `url` starts with `pmtiles://`, e.g. `"url": "pmtiles://map.pmtiles"`. The app points every such source at the archive of `asset`, wherever the file is.
+- **Glyphs and sprite** may be given relative to the style, e.g. `"glyphs": "fonts/{fontstack}/{range}.pbf"` and `"sprite": "sprites/light"`. They are resolved against the style's `externalUrl`.
+- **Every file the style loads** is an asset, listed in `styleFiles`, whose `externalUrl` is the url the style loads it from: one glyph file per font and range of 256 characters, and the sprite's `.json` and `.png`, with `@2x` for sharp screens. Once downloaded, the app reads these files from the device instead of their urls.
+
+```json
+"assets": [
+  { "id": "map", "filename": "map-1.pmtiles", "externalUrl": "https://example.org/assets/map-1/map.pmtiles" },
+  { "id": "map-style", "filename": "map-1-style.json", "externalUrl": "https://example.org/assets/map-1/style.json" },
+  { "id": "map-font", "filename": "map-1-noto-sans-regular-0-255.pbf", "externalUrl": "https://example.org/assets/map-1/fonts/Noto%20Sans%20Regular/0-255.pbf" },
+  { "id": "map-sprite", "filename": "map-1-sprites-light.json", "externalUrl": "https://example.org/assets/map-1/sprites/light.json" }
+],
+"map": {
+  "asset": "map",
+  "bounds": { "north": 47.291, "south": 47.2745, "east": 12.855, "west": 12.806 },
+  "style": "map-style",
+  "styleFiles": ["map-font", "map-sprite"]
+}
+```
+
+A label needing a font range that is not listed is not drawn offline. List the ranges the names on the map need — for names in Latin script `0-255` is often enough — rather than every range of a font: each is about 70 KB. The [Leon example](https://github.com/smartcompanion-app/data-format) builds such a map, from [Protomaps' OpenStreetMap build](https://docs.protomaps.com/basemaps/downloads) and the light style of [`@protomaps/basemaps`](https://github.com/protomaps/basemaps).
+
+A vector archive without a style, or a style that cannot be read, leaves the map blank, with the stations still on it.
+
+With [offline support](../features/offline.md#the-map), the archive is downloaded with the other files. Replace it under a new file name, as any other asset — see [Media](./media.md#4-stable-urls) — and check that the tiles' licence allows offline copies: OpenStreetMap's tile servers do not.
+
+---
+
 ## Checklist
 
 A schema validator checks shape. These are the things it cannot check, and they are where the real bugs live:
@@ -252,6 +315,7 @@ A schema validator checks shape. These are the things it cannot check, and they 
 - [ ] Every `externalUrl` loads over HTTPS, with CORS allowed if it is on another host — see [Media](./media.md)
 - [ ] `checksum` differs from the previously published version
 - [ ] Exactly one tour has `"default": true`, if you use tours
+- [ ] `map.asset`, if there is a map, exists in `assets` and has no `language`
 
 A short script covers the reference checks:
 

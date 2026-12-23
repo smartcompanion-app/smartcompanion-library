@@ -93,6 +93,16 @@ Apps render pages into `ion-router-outlet`. Ionic 9 removed `ion-router` driving
 
 maplibre-gl (from 6.11) loads its worker from a file next to its own module. Bundled into a Stencil chunk that file is missing, and every map logs *"Worker failed to load"*. `sc-page-map` therefore ships the worker as a component asset (`assetsDirs`), which Stencil copies into a consuming app's `build/assets/`, and points `setWorkerUrl()` at it. The file never enters `src/`: a `copy` task on the `dist` output target in `stencil.config.ts` copies it from the installed maplibre-gl into `dist/collection/pages/page-map/assets/` (and the lazy build's `assets/`), and Storybook serves maplibre-gl's `dist` as a static dir. `assetsDirs: ['assets']` still has to be declared on the component even though `src` has no such folder — it is what makes a consuming app copy the folder from the collection. maplibre-gl is pinned to an **exact** version so the app bundles the same map code the shipped worker was copied from — keep it exact when bumping.
 
+### Map of the data
+
+From data format v1.2 the data can hold a `map`: a PMTiles archive listed in `assets`, so the offline download fetches it like any other file. Without `mapStyleUrl` or `tileUrlTemplate`, `sc-page-map` reads it through the `pmtiles` protocol (`map-archive.ts`), with range requests, falling back to reading the whole file once where a response holds all of it (a service worker without a range plugin). A raster archive is drawn as it is; a vector archive with the MapLibre style the data names in `style`.
+
+- **The library ships no style, fonts or icons**, on purpose: they are assets of the data, listed in `styleFiles`. The page points the style's `pmtiles://` sources at the archive and resolves relative glyphs and sprite against the style's `externalUrl`; MapLibre's `transformRequest` then sends a request for a style file's external URL to its `internalWebUrl`. URLs are compared decoded, since MapLibre requests `Noto%20Sans` where the data may say `Noto Sans`.
+- `MapService.getMap()` resolves every style file up front: `transformRequest` is synchronous.
+- `pmtiles` caches a failed header read for good, so `openMapArchive()` replaces an archive whose header cannot be read; otherwise a map opened offline once would stay blank.
+- `pmtiles` is pinned to an exact version, like `maplibre-gl`.
+- The Leon and Animals examples of [data-format](https://github.com/smartcompanion-app/data-format) are the reference for a vector and a raster map; Storybook's `VectorFromTheData` serves a copy of Leon's map files from `.storybook/public/map-vector/`.
+
 ### Accessibility
 
 `src/a11y.ionic.browser.tsx` runs axe-core over every component and page in a real Ionic (without it an `ion-fab-button` is no button, and axe has nothing to judge) and snapshots the violations each has today. A new violation fails the test; a fixed one fails it too, until the snapshot is updated with `-u` — the snapshot is the list of known issues, and a fix's diff shows what it removed. Contrast is judged against Ionic's default palette only; apps set their own colours.

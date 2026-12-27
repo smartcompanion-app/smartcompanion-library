@@ -102,7 +102,7 @@ A description that repeats the audio is more useful than it sounds: it is what a
 
 ## Coordinates
 
-`latitude` and `longitude` place a station on a map. They are optional, and the default app shows no map — the library's `sc-page-map` does, see [Screens](../features/screens.md#map).
+`latitude` and `longitude` place a station on a map. They are optional. The default app shows a map when the data has a [`map`](data-format.md#map), with the stations that have coordinates on it — see [Screens](../features/screens.md#map).
 
 Add them if you have them. They cost nothing and are tedious to backfill.
 

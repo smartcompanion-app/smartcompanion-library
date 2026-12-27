@@ -21,7 +21,6 @@ export class ImageSlideshow {
     this.imagesList = new Swiper(this.el.shadowRoot?.querySelector('#slideshow') as HTMLElement, {
       modules: [A11y, Navigation],
       loop: true,
-      // makes the arrows buttons a keyboard reaches, named in English
       a11y: { prevSlideMessage: 'Previous image', nextSlideMessage: 'Next image' },
       navigation: {
         nextEl: this.el.shadowRoot?.querySelector('#slideshow-next') as HTMLElement,

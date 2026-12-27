@@ -1,7 +1,6 @@
 @use '../../styles/safe-area';
 
 .station-image-list {
-  // the look the ion-list it replaces had
   &-cards {
     padding: 8px 0;
     background: var(--ion-background-color-step-50);

@@ -53,7 +53,6 @@ export class PageStationImageList {
           </ion-toolbar>
         </ion-header>
         <ion-content class="station-image-list">
-          {/* A list of cards, not an ion-list: inside one, Ionic makes each card's ion-item a list item of its own, nested in the card's. */}
           <div class="station-image-list-cards" role="list">
             {this.stations.map(station => (
               <ion-card role="listitem">

@@ -1,6 +1,6 @@
 import { Component, h, Prop, Element, Host } from '@stencil/core';
 import Swiper from 'swiper';
-import { Navigation } from 'swiper/modules';
+import { A11y, Navigation } from 'swiper/modules';
 
 @Component({
   tag: 'sc-image-slideshow',
@@ -17,10 +17,21 @@ export class ImageSlideshow {
    */
   @Prop() images: string[] = [];
 
+  /** Screen reader name of the button showing the previous image */
+  @Prop() previousLabel: string = 'Previous image';
+
+  /** Screen reader name of the button showing the next image */
+  @Prop() nextLabel: string = 'Next image';
+
   componentDidLoad() {
     this.imagesList = new Swiper(this.el.shadowRoot?.querySelector('#slideshow') as HTMLElement, {
-      modules: [Navigation],
+      modules: [A11y, Navigation],
       loop: true,
+      // makes the arrows buttons a keyboard reaches, with these names
+      a11y: {
+        prevSlideMessage: this.previousLabel,
+        nextSlideMessage: this.nextLabel,
+      },
       navigation: {
         nextEl: this.el.shadowRoot?.querySelector('#slideshow-next') as HTMLElement,
         prevEl: this.el.shadowRoot?.querySelector('#slideshow-prev') as HTMLElement,
@@ -41,10 +52,10 @@ export class ImageSlideshow {
               ))}
             </div>
             <div id="slideshow-prev" class="slideshow-button">
-              <ion-icon name="chevron-back-outline"></ion-icon>
+              <ion-icon name="chevron-back-outline" aria-hidden="true"></ion-icon>
             </div>
             <div id="slideshow-next" class="slideshow-button">
-              <ion-icon name="chevron-forward-outline"></ion-icon>
+              <ion-icon name="chevron-forward-outline" aria-hidden="true"></ion-icon>
             </div>
           </div>
         </Host>

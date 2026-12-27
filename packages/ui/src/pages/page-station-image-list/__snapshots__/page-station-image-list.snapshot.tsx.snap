@@ -13,9 +13,9 @@ exports[`render page station image list 1`] = `
     </ion-toolbar>
   </ion-header>
   <ion-content class="station-image-list">
-    <ion-list>
-      <ion-card>
-        <ion-item button lines="none">
+    <div class="station-image-list-cards" role="list">
+      <ion-card role="listitem">
+        <ion-item lines="none">
           <ion-avatar slot="start">
             <sc-station-icon class="hydrated">
               <mock:shadow-root>
@@ -51,8 +51,8 @@ exports[`render page station image list 1`] = `
           </ion-button>
         </ion-card-content>
       </ion-card>
-      <ion-card>
-        <ion-item button lines="none">
+      <ion-card role="listitem">
+        <ion-item lines="none">
           <ion-avatar slot="start">
             <sc-station-icon class="hydrated">
               <mock:shadow-root>
@@ -88,8 +88,8 @@ exports[`render page station image list 1`] = `
           </ion-button>
         </ion-card-content>
       </ion-card>
-      <ion-card>
-        <ion-item button lines="none">
+      <ion-card role="listitem">
+        <ion-item lines="none">
           <ion-avatar slot="start">
             <sc-station-icon class="hydrated">
               <mock:shadow-root>
@@ -125,7 +125,7 @@ exports[`render page station image list 1`] = `
           </ion-button>
         </ion-card-content>
       </ion-card>
-    </ion-list>
+    </div>
   </ion-content>
 </sc-page-station-image-list>
 `;

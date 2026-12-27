@@ -107,6 +107,10 @@ From data format v1.2 the data can hold a `map`: a PMTiles archive listed in `as
 
 `src/a11y.ionic.browser.tsx` runs axe-core over every component and page in a real Ionic (without it an `ion-fab-button` is no button, and axe has nothing to judge) and snapshots the violations each has today. A new violation fails the test; a fixed one fails it too, until the snapshot is updated with `-u` — the snapshot is the list of known issues, and a fix's diff shows what it removed. Contrast is judged against Ionic's default palette only; apps set their own colours.
 
+Icon-only buttons are named through `label()` (`src/utils/label-utils.ts`): the data's `label-*` text, or the English one in `LABELS`. A missing text is recognised by the fallback the facade returns for it (the key, or TextService's lowercased form), so a button is never named `label play`. Components take the names as `*Label` props with English defaults; pages pass `label(this.facade, …)`. Icons inside a named control get `aria-hidden="true"`.
+
+The page's `lang` follows the chosen language: `ServiceFacade.getLanguageService()` applies the restored language and subscribes to `LanguageService.addChangeListener()`. Not `changeLanguage()` on the facade alone — `autoSelectLanguage()` in `data/src/load/utils.ts` sets and unsets the language on the `LanguageService` directly (`?language=`, a single language, one no longer offered). `data` stays free of the DOM; the facade touches `document` only if there is one.
+
 ## Documentation site
 
 `packages/docs` is Docusaurus, published at https://docs.smartcompanion.app. It covers more than this repo: setting up and running the [audioguide app](https://github.com/smartcompanion-app/audioguide-app) (content, customization, deployment) as well as the library. Contributing, security and the code of conduct stay in the repo's own files and are only linked.

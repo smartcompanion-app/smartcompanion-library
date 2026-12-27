@@ -29,7 +29,7 @@ From here the app goes to the language screen, the PIN screen, the stations, or 
 
 ## Language
 
-A list of the languages in your `languages` array, each labelled in its own language.
+A list of the languages in your `languages` array, each labelled in its own language — and marked as such, so a screen reader pronounces `Italiano` in Italian.
 
 Shown on first launch when you offer more than one language, and reachable later from the menu's language item. With a single language, or a link carrying `?language=`, it is skipped — see [Languages](../content/languages.md#how-a-language-gets-chosen).
 
@@ -76,13 +76,13 @@ On tablets and desktops the menu becomes a permanent side pane, from Ionic's `md
 
 ## Accessibility
 
-The library checks every page with [axe-core](https://github.com/dequelabs/axe-core), against WCAG 2.2 AA, and records the issues each page has today. For the screens of the default app, the gaps a screen-reader user meets are:
+The library checks every page with [axe-core](https://github.com/dequelabs/axe-core), against WCAG 2.2 AA, and records the issues each page has today.
 
-- **Pictures are announced without a description.** The data format has no field for alternative text, so station images and the logo have none.
-- **The icon buttons have no names** — previous, play/pause and next on the stations screen, delete and confirm on the keypad, and the menu button. A screen reader announces them as unnamed buttons.
-- **The loading spinner** has no name.
+Every button of the default app's screens has a name a screen reader announces — play, pause, previous, next, delete, confirm, menu — and the loading screen announces that it is loading. The names are English unless your data has [label texts](../content/ui-texts.md#screen-reader-labels) for the language. The page's language follows the visitor's choice, so a screen reader reads the content with the right voice, and the browser offers a translation only from the language actually shown. The gap left:
 
-The language screen has no known issues. The full list, per page, is in [UI components](../library/ui.md#accessibility).
+- **Pictures are announced without a description.** The data format has no field for alternative text, so station images have none.
+
+The full list, per page, is in [UI components](../library/ui.md#accessibility).
 
 Two things are up to you:
 

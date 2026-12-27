@@ -1,7 +1,7 @@
 import { Component, State, Prop, Host, h } from '@stencil/core';
 import { StationListFacade } from '../../contracts';
 import { Station } from '@smartcompanion/data';
-import { openStation, getStations } from '../../utils';
+import { openStation, getStations, label } from '../../utils';
 
 @Component({
   tag: 'sc-page-selection',
@@ -79,10 +79,17 @@ export class PageSelection {
         </ion-header>
         <ion-content fullscreen={true}>
           <div slot="fixed" class="station-selection-content">
-            <div data-testid="numpad-input" class="numpad-input">
+            <div data-testid="numpad-input" class="numpad-input" aria-live="polite">
               {this.input}
             </div>
-            <sc-numpad full onConfirm={this.checkStation} onDelete={this.clearLastInput} onNumber={this.handleNumber} />
+            <sc-numpad
+              full
+              deleteLabel={label(this.facade, 'label-delete')}
+              confirmLabel={label(this.facade, 'label-confirm')}
+              onConfirm={this.checkStation}
+              onDelete={this.clearLastInput}
+              onNumber={this.handleNumber}
+            />
           </div>
         </ion-content>
       </Host>

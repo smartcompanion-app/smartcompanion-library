@@ -7,13 +7,13 @@ exports[`render page language with language list 1`] = `
       <ion-toolbar></ion-toolbar>
     </ion-header>
     <ion-content>
-      <ion-button data-language="en" expand="block" size="large">
+      <ion-button lang="en" data-language="en" expand="block" size="large">
         English
       </ion-button>
-      <ion-button data-language="de" expand="block" size="large">
+      <ion-button lang="de" data-language="de" expand="block" size="large">
         Deutsch
       </ion-button>
-      <ion-button data-language="it" expand="block" size="large">
+      <ion-button lang="it" data-language="it" expand="block" size="large">
         Italiano
       </ion-button>
     </ion-content>

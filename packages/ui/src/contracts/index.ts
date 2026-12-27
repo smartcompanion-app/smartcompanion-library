@@ -72,6 +72,12 @@ export type PageMapFacade = StationListFacade & {
   getMapService?(): MapSource;
 };
 
+/**
+ * The audio pages translate only their buttons' labels, which have English
+ * texts to fall back on, so a facade without `__` keeps working.
+ */
+export type OptionalTranslator = Partial<Translator>;
+
 /** Facade slice needed by the audioPlayerComponent mixin */
 export type AudioPlayerFacade = {
   getAudioPlayerService(): AudioPlayer;
@@ -79,13 +85,15 @@ export type AudioPlayerFacade = {
 };
 
 /** Shared by page-station and page-stations */
-export type PageStationFacade = AudioPlayerFacade & {
-  getMenuService(): Menu;
-  getRoutingService(): Router;
-  getTourService(): TourSource;
-};
+export type PageStationFacade = AudioPlayerFacade &
+  OptionalTranslator & {
+    getMenuService(): Menu;
+    getRoutingService(): Router;
+    getTourService(): TourSource;
+  };
 
-export type PageMultiAudioStationFacade = AudioPlayerFacade & {
-  getMenuService(): Menu;
-  getRoutingService(): Router;
-};
+export type PageMultiAudioStationFacade = AudioPlayerFacade &
+  OptionalTranslator & {
+    getMenuService(): Menu;
+    getRoutingService(): Router;
+  };

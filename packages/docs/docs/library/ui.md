@@ -65,10 +65,10 @@ The pages are made of five smaller components, which an app can use on its own:
 
 | Component | What it is | Properties | Events |
 | --- | --- | --- | --- |
-| `sc-player-controls` | Play/pause, previous, next and a seek bar | `playing`, `position`, `duration`, `disabled` | `playPause`, `prev`, `next`, `startPositionChange`, `positionChange`, `endPositionChange` |
+| `sc-player-controls` | Play/pause, previous, next and a seek bar | `playing`, `position`, `duration`, `disabled`, `previousLabel`, `nextLabel`, `playLabel`, `pauseLabel`, `positionLabel` | `playPause`, `prev`, `next`, `startPositionChange`, `positionChange`, `endPositionChange` |
 | `sc-station-icon` | A station number with its listening-progress ring | `collected`, `collectedPercent`, `size`, `lowerLimitPercent`, `upperLimitPercent` | — |
-| `sc-numpad` | A numeric keypad | `full` | `number`, `delete`, `confirm` |
-| `sc-image-slideshow` | A swipeable image gallery | `images` | — |
+| `sc-numpad` | A numeric keypad | `full`, `deleteLabel`, `confirmLabel` | `number`, `delete`, `confirm` |
+| `sc-image-slideshow` | A swipeable image gallery | `images`, `previousLabel`, `nextLabel` | — |
 | `sc-marquee` | Text that scrolls when it does not fit | `active` | — |
 
 ## Texts
@@ -85,18 +85,20 @@ Pages look up their interface texts through the facade's `__()`, which reads the
 | `view` | `sc-page-station-image-list` |
 | `menu-map` | `sc-page-map` |
 
+The names screen readers announce for the icon buttons have keys of their own, listed in [UI texts](../content/ui-texts.md#screen-reader-labels). They are optional: without a text in the data, a button is named in English. The components take these names as `*Label` properties with English defaults, and the pages pass them the texts of the data.
+
 The list is exported as the `TranslationKey` type. Keys an app uses in its own components — the default app's menu, for instance — are not restricted by it. A missing key shows as the key itself; see [UI texts](../content/ui-texts.md#when-a-text-is-missing).
 
 ## Accessibility
 
-Every component and page is checked with axe-core in the library's tests, and the issues each has today are recorded — see [Development](./development.md#accessibility). The known ones, in short:
+Every component and page is checked with axe-core in the library's tests, and the issues each has today are recorded — see [Development](./development.md#accessibility).
 
-- **Images have no alternative text** — station pictures, the slideshow, the loading page's logo.
-- **Icon-only buttons have no accessible name** — the player's previous, play/pause and next, the numpad's delete and confirm, the menu button, and the multi-track page's info button. Their icons are not hidden from screen readers either.
-- **The tabbed station list's tabs** have no accessible names, and the image list's list structure is incomplete.
-- **The loading spinner** has no accessible name.
+Every button has a name a screen reader announces, icons are hidden from screen readers, and the loading spinner and progress bar are named. The names come from the [label texts](../content/ui-texts.md#screen-reader-labels) of the data, or are English. The known issues left:
 
-`sc-page-language`, `sc-page-station-list`, `sc-page-map`, `sc-marquee` and `sc-station-icon` have no known violations. Contrast is checked against Ionic's default palette only — an app with its own colours checks its own.
+- **Station pictures have no alternative text** — on the station pages, in the image list and in the slideshow. The data format has no field for it yet.
+- **The loading page's scroll area** is not reachable by keyboard; it holds nothing to scroll to.
+
+The other twelve components and pages have no known violations. Contrast is checked against Ionic's default palette only — an app with its own colours checks its own.
 
 ## Theming
 

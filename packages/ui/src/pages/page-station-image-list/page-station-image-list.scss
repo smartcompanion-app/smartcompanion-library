@@ -1,15 +1,16 @@
 @use '../../styles/safe-area';
 
 .station-image-list {
-  ion-list {
-    --ion-item-background: var(--ion-background-color-step-50);
+  // the look the ion-list it replaces had
+  &-cards {
+    padding: 8px 0;
+    background: var(--ion-background-color-step-50);
   }
   ion-card {
     --background: var(--ion-background-color);
   }
   ion-card ion-item {
     --background: var(--ion-background-color);
-    --background-hover-opacity: 0;
   }
 }
 

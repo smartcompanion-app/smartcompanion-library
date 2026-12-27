@@ -30,14 +30,14 @@ exports[`render numpad with confirm button 1`] = `
     <ion-fab-button data-testid="numpad-button-9" data-value="9">
       9
     </ion-fab-button>
-    <ion-fab-button data-testid="numpad-button-delete">
-      <ion-icon name="backspace-outline"></ion-icon>
+    <ion-fab-button data-testid="numpad-button-delete" aria-label="Delete">
+      <ion-icon name="backspace-outline" aria-hidden="true"></ion-icon>
     </ion-fab-button>
     <ion-fab-button data-testid="numpad-button-0" data-value="0">
       0
     </ion-fab-button>
-    <ion-fab-button data-testid="numpad-button-confirm">
-      <ion-icon name="send-outline"></ion-icon>
+    <ion-fab-button data-testid="numpad-button-confirm" aria-label="Confirm">
+      <ion-icon name="send-outline" aria-hidden="true"></ion-icon>
     </ion-fab-button>
   </mock:shadow-root>
 </sc-numpad>
@@ -73,8 +73,8 @@ exports[`render numpad without confirm button 1`] = `
     <ion-fab-button data-testid="numpad-button-9" data-value="9">
       9
     </ion-fab-button>
-    <ion-fab-button data-testid="numpad-button-delete">
-      <ion-icon name="backspace-outline"></ion-icon>
+    <ion-fab-button data-testid="numpad-button-delete" aria-label="Delete">
+      <ion-icon name="backspace-outline" aria-hidden="true"></ion-icon>
     </ion-fab-button>
     <ion-fab-button data-testid="numpad-button-0" data-value="0">
       0

@@ -10,6 +10,10 @@ export class Numpad {
    * Enable the confirm button
    */
   @Prop() full: boolean = false;
+  /** Screen reader name of the delete button */
+  @Prop() deleteLabel: string = 'Delete';
+  /** Screen reader name of the confirm button */
+  @Prop() confirmLabel: string = 'Confirm';
 
   /** Emitted when the delete button is pressed */
   @Event() delete: EventEmitter<void>;
@@ -64,15 +68,15 @@ export class Numpad {
         <ion-fab-button data-testid="numpad-button-9" data-value="9" onClick={this.handleNumber}>
           9
         </ion-fab-button>
-        <ion-fab-button data-testid="numpad-button-delete" onClick={this.handleDelete}>
-          <ion-icon name="backspace-outline"></ion-icon>
+        <ion-fab-button data-testid="numpad-button-delete" aria-label={this.deleteLabel} onClick={this.handleDelete}>
+          <ion-icon name="backspace-outline" aria-hidden="true"></ion-icon>
         </ion-fab-button>
         <ion-fab-button data-testid="numpad-button-0" data-value="0" onClick={this.handleNumber}>
           0
         </ion-fab-button>
         {this.full && (
-          <ion-fab-button data-testid="numpad-button-confirm" onClick={this.handleConfirm}>
-            <ion-icon name="send-outline"></ion-icon>
+          <ion-fab-button data-testid="numpad-button-confirm" aria-label={this.confirmLabel} onClick={this.handleConfirm}>
+            <ion-icon name="send-outline" aria-hidden="true"></ion-icon>
           </ion-fab-button>
         )}
       </Host>

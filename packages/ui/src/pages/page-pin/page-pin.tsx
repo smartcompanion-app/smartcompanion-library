@@ -1,5 +1,6 @@
 import { Component, Prop, State, h } from '@stencil/core';
 import { PagePinFacade } from '../../contracts';
+import { label } from '../../utils';
 
 @Component({
   tag: 'sc-page-pin',
@@ -67,7 +68,9 @@ export class PagePin {
         <div id="pin">
           <div id="pin-help">
             <p>{this.facade.__('enter-pin')}</p>
-            <p class="error">{this.error ? this.facade.__('pin-error') : ''}</p>
+            <p class="error" role="alert">
+              {this.error ? this.facade.__('pin-error') : ''}
+            </p>
           </div>
           <div id="pin-entry" class={{ shake: this.error }}>
             {[1, 2, 3, 4].map(position => (
@@ -81,7 +84,7 @@ export class PagePin {
               </div>
             ))}
           </div>
-          <sc-numpad onNumber={this.handleNumber} onDelete={this.delete} />
+          <sc-numpad deleteLabel={label(this.facade, 'label-delete')} onNumber={this.handleNumber} onDelete={this.delete} />
         </div>
       </ion-content>
     );

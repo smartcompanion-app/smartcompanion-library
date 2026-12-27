@@ -14,6 +14,8 @@ const facade = {
     switch (key) {
       case 'menu-selection':
         return 'Station Selection';
+      case 'label-delete':
+        return 'Löschen';
       default:
         return key;
     }
@@ -29,6 +31,15 @@ const getInput = (root: HTMLElement) => {
 };
 
 describe('sc-page-selection', () => {
+  it('names the icon buttons with the texts of the data, or in English', async () => {
+    const { root, waitForChanges } = await render(<sc-page-selection facade={facade}></sc-page-selection>);
+    await waitForChanges();
+
+    expect(getNumpadButton(root, 'numpad-button-delete').getAttribute('aria-label')).toBe('Löschen');
+    // the facade answers a missing text with its key
+    expect(getNumpadButton(root, 'numpad-button-confirm').getAttribute('aria-label')).toBe('Confirm');
+  });
+
   it('should type 4 and 2, showing each entry in the input', async () => {
     const { root, waitForChanges } = await render(<sc-page-selection facade={facade}></sc-page-selection>);
     await waitForChanges();

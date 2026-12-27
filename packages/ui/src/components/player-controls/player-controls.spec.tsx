@@ -89,4 +89,32 @@ describe('sc-player-controls', () => {
       expect(durationText.textContent).toBe('03:00');
     });
   });
+
+  describe('labels', () => {
+    const label = (root: HTMLElement, testId: string) => root.shadowRoot!.querySelector(`[data-testid="${testId}"]`)!.getAttribute('aria-label');
+
+    it('names the buttons and the slider in English by default', async () => {
+      const { root } = await render(<sc-player-controls></sc-player-controls>);
+
+      expect(label(root, 'player-prev-button')).toBe('Previous');
+      expect(label(root, 'player-play-button')).toBe('Play');
+      expect(label(root, 'player-next-button')).toBe('Next');
+      expect(label(root, 'player-range-slider')).toBe('Playback position');
+    });
+
+    it('names the play button after what it does: pause while playing', async () => {
+      const { root } = await render(<sc-player-controls playing={true} pauseLabel="Pausieren"></sc-player-controls>);
+
+      expect(label(root, 'player-play-button')).toBe('Pausieren');
+    });
+
+    it('takes the labels it is given', async () => {
+      const { root } = await render(<sc-player-controls previousLabel="Zurück" nextLabel="Weiter" playLabel="Abspielen" positionLabel="Position"></sc-player-controls>);
+
+      expect(label(root, 'player-prev-button')).toBe('Zurück');
+      expect(label(root, 'player-play-button')).toBe('Abspielen');
+      expect(label(root, 'player-next-button')).toBe('Weiter');
+      expect(label(root, 'player-range-slider')).toBe('Position');
+    });
+  });
 });

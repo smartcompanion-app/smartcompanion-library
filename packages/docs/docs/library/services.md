@@ -41,6 +41,8 @@ Using the audio player or the load service before registering one throws an erro
 
 ### Texts
 
+The facade keeps the page's `lang` attribute on the chosen language, however it was chosen — restored on start, picked on the language screen, from `?language=`, or the only one the guide offers. Screen readers pick their voice by it, and browsers decide by it whether to offer a translation. Until a language is chosen, and if the chosen one is no longer offered, the page has the `lang` of the app's `index.html`. `LanguageService.addChangeListener()` reports every change, for an app that needs to follow the language too.
+
 `__(key)` returns the text for `key` in the current language, trying the key with `-` and `_` swapped if it is not there as written. Before a language is chosen it returns the key unchanged; for a key missing from the content, the key lower-cased with its first hyphen and its first underscore each turned into a space.
 
 ### The route guard

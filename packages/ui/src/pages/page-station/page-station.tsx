@@ -1,6 +1,6 @@
 import { Component, State, Prop, Host, h, Mixin } from '@stencil/core';
 import { Station } from '@smartcompanion/data';
-import { getImageUrl, getMenuButton, getStations } from '../../utils';
+import { getImageUrl, getMenuButton, getStations, outputLabel, playerLabels } from '../../utils';
 import { audioPlayerComponent } from '../../utils/audio-player-component';
 import { PageStationFacade } from '../../contracts';
 
@@ -141,8 +141,12 @@ export class PageStation extends Mixin(audioPlayerComponent) {
             <ion-buttons slot="start">{getMenuButton(this.enableBackButton, this.handleBack, { color: 'secondary' })}</ion-buttons>
             <ion-buttons slot="end">
               {this.enableSwitchAudioOutput && (
-                <ion-fab-button color="light" size="small" onClick={this.handleToggleOutput}>
-                  {this.earpiece ? <ion-icon color="primary" name="volume-medium-outline"></ion-icon> : <ion-icon color="primary" src="assets/earpiece.svg"></ion-icon>}
+                <ion-fab-button color="light" size="small" aria-label={outputLabel(this.facade, this.earpiece)} onClick={this.handleToggleOutput}>
+                  {this.earpiece ? (
+                    <ion-icon color="primary" name="volume-medium-outline" aria-hidden="true"></ion-icon>
+                  ) : (
+                    <ion-icon color="primary" src="assets/earpiece.svg" aria-hidden="true"></ion-icon>
+                  )}
                 </ion-fab-button>
               )}
             </ion-buttons>
@@ -153,6 +157,7 @@ export class PageStation extends Mixin(audioPlayerComponent) {
 
           <div class="station-player">
             <sc-player-controls
+              {...playerLabels(this.facade)}
               playing={this.playing}
               position={hasAudio ? this.position : 0}
               duration={hasAudio ? this.duration : 0}

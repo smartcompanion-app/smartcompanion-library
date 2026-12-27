@@ -4,7 +4,6 @@ import { Language } from './language.js';
 export class LanguageService {
   protected storage: Storage;
   protected language: string = '';
-  protected changeListeners: Array<(language: string) => void> = [];
 
   constructor(storage: Storage) {
     this.storage = storage;
@@ -18,21 +17,7 @@ export class LanguageService {
     if (typeof language === 'string' && this.getLanguages().some(item => item.language == language)) {
       this.storage.set('language', language);
       this.language = language;
-      this.notifyChange();
     }
-  }
-
-  /**
-   * Calls `listener` whenever the language is set, with the language, or unset,
-   * with `''`. Not for the language restored from storage in the constructor,
-   * which comes before any listener: read it with getCurrentLanguage().
-   */
-  addChangeListener(listener: (language: string) => void) {
-    this.changeListeners.push(listener);
-  }
-
-  protected notifyChange() {
-    this.changeListeners.forEach(listener => listener(this.language));
   }
 
   /**
@@ -43,7 +28,6 @@ export class LanguageService {
     if (this.storage.has('language') && !this.getLanguages().some(item => item.language == this.storage.get('language'))) {
       this.storage.unset('language');
       this.language = '';
-      this.notifyChange();
     }
   }
 

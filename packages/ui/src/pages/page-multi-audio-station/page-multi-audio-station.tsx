@@ -1,6 +1,6 @@
 import { Component, State, Prop, Host, h, Mixin } from '@stencil/core';
 import { Asset, Station } from '@smartcompanion/data';
-import { formatSeconds, getImageUrls, getMenuButton, label, outputLabel, playerLabels } from '../../utils';
+import { formatSeconds, getImageUrls, getMenuButton } from '../../utils';
 import { audioPlayerComponent } from '../../utils/audio-player-component';
 import { PageMultiAudioStationFacade } from '../../contracts';
 
@@ -99,7 +99,7 @@ export class PageMultiAudioStation extends Mixin(audioPlayerComponent) {
               </div>
             </ion-title>
             <ion-buttons slot="end">
-              <ion-button id="click-trigger" aria-label={label(this.facade, 'label-description')}>
+              <ion-button id="click-trigger" aria-label="Description">
                 <ion-icon name="ellipsis-vertical" aria-hidden="true"></ion-icon>
               </ion-button>
               <ion-popover trigger="click-trigger" trigger-action="click">
@@ -114,21 +114,16 @@ export class PageMultiAudioStation extends Mixin(audioPlayerComponent) {
         <ion-content class="ion-no-padding">
           {this.enableSwitchAudioOutput && (
             <ion-fab vertical="top" horizontal="end" slot="fixed">
-              <ion-fab-button color="primary" size="small" aria-label={outputLabel(this.facade, this.earpiece)} onClick={this.handleToggleOutput}>
+              <ion-fab-button color="primary" size="small" aria-label={this.earpiece ? 'Play through the speaker' : 'Play through the earpiece'} onClick={this.handleToggleOutput}>
                 {this.earpiece ? <ion-icon name="volume-medium-outline" aria-hidden="true"></ion-icon> : <ion-icon src="assets/earpiece.svg" aria-hidden="true"></ion-icon>}
               </ion-fab-button>
             </ion-fab>
           )}
           <section id="station">
-            <sc-image-slideshow
-              images={getImageUrls(this.station)}
-              previousLabel={label(this.facade, 'label-previous-image')}
-              nextLabel={label(this.facade, 'label-next-image')}
-            ></sc-image-slideshow>
+            <sc-image-slideshow images={getImageUrls(this.station)}></sc-image-slideshow>
 
             <div id="station-player-controls">
               <sc-player-controls
-                {...playerLabels(this.facade)}
                 playing={this.playing}
                 position={this.position}
                 duration={this.duration}

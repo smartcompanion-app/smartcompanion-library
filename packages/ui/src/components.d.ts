@@ -14,16 +14,6 @@ export namespace Components {
           * @default []
          */
         "images": string[];
-        /**
-          * Screen reader name of the button showing the next image
-          * @default 'Next image'
-         */
-        "nextLabel": string;
-        /**
-          * Screen reader name of the button showing the previous image
-          * @default 'Previous image'
-         */
-        "previousLabel": string;
     }
     interface ScMarquee {
         /**
@@ -33,16 +23,6 @@ export namespace Components {
         "active": boolean;
     }
     interface ScNumpad {
-        /**
-          * Screen reader name of the confirm button
-          * @default 'Confirm'
-         */
-        "confirmLabel": string;
-        /**
-          * Screen reader name of the delete button
-          * @default 'Delete'
-         */
-        "deleteLabel": string;
         /**
           * Enable the confirm button
           * @default false
@@ -79,11 +59,6 @@ export namespace Components {
           * The image to display while loading when dark mode is active. Falls back to `image` if not provided.
          */
         "imageDark"?: string;
-        /**
-          * The loading text, and what a screen reader announces for the spinner and the progress bar. The texts of the data are not loaded yet on this page.
-          * @default 'Loading'
-         */
-        "loadingLabel": string;
         /**
           * Loading Text Color 'primary' or 'secondary' (default: 'primary')
           * @default 'primary'
@@ -324,21 +299,6 @@ export namespace Components {
          */
         "duration": number;
         /**
-          * Screen reader name of the next button
-          * @default 'Next'
-         */
-        "nextLabel": string;
-        /**
-          * Screen reader name of the play/pause button while playing
-          * @default 'Pause'
-         */
-        "pauseLabel": string;
-        /**
-          * Screen reader name of the play/pause button while paused
-          * @default 'Play'
-         */
-        "playLabel": string;
-        /**
           * Whether audio is currently playing
           * @default false
          */
@@ -348,16 +308,6 @@ export namespace Components {
           * @default 0
          */
         "position": number;
-        /**
-          * Screen reader name of the position slider
-          * @default 'Playback position'
-         */
-        "positionLabel": string;
-        /**
-          * Screen reader name of the previous button
-          * @default 'Previous'
-         */
-        "previousLabel": string;
     }
     interface ScStationIcon {
         /**
@@ -561,16 +511,6 @@ declare namespace LocalJSX {
           * @default []
          */
         "images"?: string[];
-        /**
-          * Screen reader name of the button showing the next image
-          * @default 'Next image'
-         */
-        "nextLabel"?: string;
-        /**
-          * Screen reader name of the button showing the previous image
-          * @default 'Previous image'
-         */
-        "previousLabel"?: string;
     }
     interface ScMarquee {
         /**
@@ -580,16 +520,6 @@ declare namespace LocalJSX {
         "active"?: boolean;
     }
     interface ScNumpad {
-        /**
-          * Screen reader name of the confirm button
-          * @default 'Confirm'
-         */
-        "confirmLabel"?: string;
-        /**
-          * Screen reader name of the delete button
-          * @default 'Delete'
-         */
-        "deleteLabel"?: string;
         /**
           * Enable the confirm button
           * @default false
@@ -638,11 +568,6 @@ declare namespace LocalJSX {
           * The image to display while loading when dark mode is active. Falls back to `image` if not provided.
          */
         "imageDark"?: string;
-        /**
-          * The loading text, and what a screen reader announces for the spinner and the progress bar. The texts of the data are not loaded yet on this page.
-          * @default 'Loading'
-         */
-        "loadingLabel"?: string;
         /**
           * Loading Text Color 'primary' or 'secondary' (default: 'primary')
           * @default 'primary'
@@ -883,11 +808,6 @@ declare namespace LocalJSX {
          */
         "duration"?: number;
         /**
-          * Screen reader name of the next button
-          * @default 'Next'
-         */
-        "nextLabel"?: string;
-        /**
           * Emitted when the user finishes dragging the position slider
          */
         "onEndPositionChange"?: (event: ScPlayerControlsCustomEvent<number>) => void;
@@ -912,16 +832,6 @@ declare namespace LocalJSX {
          */
         "onStartPositionChange"?: (event: ScPlayerControlsCustomEvent<number>) => void;
         /**
-          * Screen reader name of the play/pause button while playing
-          * @default 'Pause'
-         */
-        "pauseLabel"?: string;
-        /**
-          * Screen reader name of the play/pause button while paused
-          * @default 'Play'
-         */
-        "playLabel"?: string;
-        /**
           * Whether audio is currently playing
           * @default false
          */
@@ -931,16 +841,6 @@ declare namespace LocalJSX {
           * @default 0
          */
         "position"?: number;
-        /**
-          * Screen reader name of the position slider
-          * @default 'Playback position'
-         */
-        "positionLabel"?: string;
-        /**
-          * Screen reader name of the previous button
-          * @default 'Previous'
-         */
-        "previousLabel"?: string;
     }
     interface ScStationIcon {
         /**
@@ -970,17 +870,11 @@ declare namespace LocalJSX {
         "upperLimitPercent"?: number;
     }
 
-    interface ScImageSlideshowAttributes {
-        "previousLabel": string;
-        "nextLabel": string;
-    }
     interface ScMarqueeAttributes {
         "active": boolean;
     }
     interface ScNumpadAttributes {
         "full": boolean;
-        "deleteLabel": string;
-        "confirmLabel": string;
     }
     interface ScPageLoadingAttributes {
         "spinnerColor": 'primary' | 'secondary';
@@ -989,7 +883,6 @@ declare namespace LocalJSX {
         "image": string;
         "imageDark": string;
         "homeRoute": string;
-        "loadingLabel": string;
     }
     interface ScPageMapAttributes {
         "headerBackgroundColor": 'primary' | 'secondary';
@@ -1046,11 +939,6 @@ declare namespace LocalJSX {
         "position": number;
         "duration": number;
         "disabled": boolean;
-        "previousLabel": string;
-        "nextLabel": string;
-        "playLabel": string;
-        "pauseLabel": string;
-        "positionLabel": string;
     }
     interface ScStationIconAttributes {
         "upperLimitPercent": number;
@@ -1061,7 +949,7 @@ declare namespace LocalJSX {
     }
 
     interface IntrinsicElements {
-        "sc-image-slideshow": Omit<ScImageSlideshow, keyof ScImageSlideshowAttributes> & { [K in keyof ScImageSlideshow & keyof ScImageSlideshowAttributes]?: ScImageSlideshow[K] } & { [K in keyof ScImageSlideshow & keyof ScImageSlideshowAttributes as `attr:${K}`]?: ScImageSlideshowAttributes[K] } & { [K in keyof ScImageSlideshow & keyof ScImageSlideshowAttributes as `prop:${K}`]?: ScImageSlideshow[K] };
+        "sc-image-slideshow": ScImageSlideshow;
         "sc-marquee": Omit<ScMarquee, keyof ScMarqueeAttributes> & { [K in keyof ScMarquee & keyof ScMarqueeAttributes]?: ScMarquee[K] } & { [K in keyof ScMarquee & keyof ScMarqueeAttributes as `attr:${K}`]?: ScMarqueeAttributes[K] } & { [K in keyof ScMarquee & keyof ScMarqueeAttributes as `prop:${K}`]?: ScMarquee[K] };
         "sc-numpad": Omit<ScNumpad, keyof ScNumpadAttributes> & { [K in keyof ScNumpad & keyof ScNumpadAttributes]?: ScNumpad[K] } & { [K in keyof ScNumpad & keyof ScNumpadAttributes as `attr:${K}`]?: ScNumpadAttributes[K] } & { [K in keyof ScNumpad & keyof ScNumpadAttributes as `prop:${K}`]?: ScNumpad[K] };
         "sc-page-error": ScPageError;

@@ -93,7 +93,7 @@ describe('sc-player-controls', () => {
   describe('labels', () => {
     const label = (root: HTMLElement, testId: string) => root.shadowRoot!.querySelector(`[data-testid="${testId}"]`)!.getAttribute('aria-label');
 
-    it('names the buttons and the slider in English by default', async () => {
+    it('names the buttons and the slider', async () => {
       const { root } = await render(<sc-player-controls></sc-player-controls>);
 
       expect(label(root, 'player-prev-button')).toBe('Previous');
@@ -103,18 +103,9 @@ describe('sc-player-controls', () => {
     });
 
     it('names the play button after what it does: pause while playing', async () => {
-      const { root } = await render(<sc-player-controls playing={true} pauseLabel="Pausieren"></sc-player-controls>);
+      const { root } = await render(<sc-player-controls playing={true}></sc-player-controls>);
 
-      expect(label(root, 'player-play-button')).toBe('Pausieren');
-    });
-
-    it('takes the labels it is given', async () => {
-      const { root } = await render(<sc-player-controls previousLabel="Zurück" nextLabel="Weiter" playLabel="Abspielen" positionLabel="Position"></sc-player-controls>);
-
-      expect(label(root, 'player-prev-button')).toBe('Zurück');
-      expect(label(root, 'player-play-button')).toBe('Abspielen');
-      expect(label(root, 'player-next-button')).toBe('Weiter');
-      expect(label(root, 'player-range-slider')).toBe('Position');
+      expect(label(root, 'player-play-button')).toBe('Pause');
     });
   });
 });

@@ -36,8 +36,7 @@ export class PageLanguage {
         </ion-header>
         <ion-content>
           {languages.map(language => (
-            // each language named in itself, so a screen reader pronounces it in that language
-            <ion-button lang={language.language} data-language={language.language} onClick={this.handleChangeLanguage} expand="block" size="large">
+            <ion-button data-language={language.language} onClick={this.handleChangeLanguage} expand="block" size="large">
               {language.title}
             </ion-button>
           ))}

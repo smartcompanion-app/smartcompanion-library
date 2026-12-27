@@ -2,7 +2,7 @@ import { Component, h, State, Prop, Host, Mixin } from '@stencil/core';
 import { Swiper } from 'swiper';
 import { Station } from '@smartcompanion/data';
 import { AudioPlayerUpdate, PageStationFacade } from '../../contracts';
-import { getImageUrl, getSortedStations, label, outputLabel, playerLabels } from '../../utils';
+import { getImageUrl, getSortedStations } from '../../utils';
 import { audioPlayerComponent } from '../../utils/audio-player-component';
 
 @Component({
@@ -173,13 +173,13 @@ export class PageStations extends Mixin(audioPlayerComponent) {
         <ion-header class="ion-no-border">
           <ion-toolbar class="ion-hide-md-up">
             <ion-buttons slot="start">
-              <ion-fab-button color="light" size="small" aria-label={label(this.facade, 'label-menu')} onClick={this.openMenu}>
+              <ion-fab-button color="light" size="small" aria-label="Menu" onClick={this.openMenu}>
                 <ion-icon color="primary" name="menu-outline" aria-hidden="true"></ion-icon>
               </ion-fab-button>
             </ion-buttons>
             <ion-buttons slot="end">
               {this.enableSwitchAudioOutput && (
-                <ion-fab-button color="light" size="small" aria-label={outputLabel(this.facade, this.earpiece)} onClick={this.handleToggleOutput}>
+                <ion-fab-button color="light" size="small" aria-label={this.earpiece ? 'Play through the speaker' : 'Play through the earpiece'} onClick={this.handleToggleOutput}>
                   {this.earpiece ? (
                     <ion-icon color="primary" name="volume-medium-outline" aria-hidden="true"></ion-icon>
                   ) : (
@@ -197,7 +197,6 @@ export class PageStations extends Mixin(audioPlayerComponent) {
             </div>
             <div id="player">
               <sc-player-controls
-                {...playerLabels(this.facade)}
                 playing={this.playing}
                 position={hasAudio ? this.position : 0}
                 duration={hasAudio ? this.duration : 0}

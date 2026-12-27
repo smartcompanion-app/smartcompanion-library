@@ -1,6 +1,5 @@
 import { Component, Prop, State, h } from '@stencil/core';
 import { PagePinFacade } from '../../contracts';
-import { label } from '../../utils';
 
 @Component({
   tag: 'sc-page-pin',
@@ -84,7 +83,7 @@ export class PagePin {
               </div>
             ))}
           </div>
-          <sc-numpad deleteLabel={label(this.facade, 'label-delete')} onNumber={this.handleNumber} onDelete={this.delete} />
+          <sc-numpad onNumber={this.handleNumber} onDelete={this.delete} />
         </div>
       </ion-content>
     );

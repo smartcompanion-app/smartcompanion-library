@@ -2,7 +2,7 @@
 
 Every piece of interface text — menu items, error messages, button labels — comes from the `texts` array in your data file, and **every text you leave out shows as its key**.
 
-Two texts are outside your control. The loading screen shows `Loading` with the progress percentage — English, unless the app sets the page's `loadingLabel`, since there are no texts to look up yet. And until the data file has loaded and a language is chosen, there are no texts to look up: if the very first load fails, the error screen shows the raw keys, `no-internet` and `try-again`.
+Two texts are outside your control. The loading screen shows a fixed English `Loading` with the progress percentage. And until the data file has loaded and a language is chosen, there are no texts to look up: if the very first load fails, the error screen shows the raw keys, `no-internet` and `try-again`.
 
 ## Shape
 
@@ -41,22 +41,6 @@ Which keys you need depends on which screens your app uses. The cheapest policy 
 | `view` | `sc-page-station-image-list` | `View` |
 | `menu-map` | `sc-page-map` | `Map` |
 
-### Screen reader labels
-
-Buttons that show only an icon need a name a screen reader can announce. These keys are optional: **without one, the button is named in English**, not with its key. Add them in every language other than English, so a blind visitor hears the buttons in the language they chose.
-
-| Key | What it names | English |
-| --- | --- | --- |
-| `label-play`, `label-pause` | The player's play/pause button, named after what it does next | `Play`, `Pause` |
-| `label-previous`, `label-next` | The player's previous and next buttons | `Previous`, `Next` |
-| `label-position` | The player's seek bar | `Playback position` |
-| `label-delete`, `label-confirm` | The keypad's delete and confirm buttons | `Delete`, `Confirm` |
-| `label-menu` | The menu button on the stations screen | `Menu` |
-| `label-speaker`, `label-earpiece` | The button switching the audio output, named after the output it switches to | `Play through the speaker`, `Play through the earpiece` |
-| `label-previous-image`, `label-next-image` | The slideshow's arrows, on `sc-page-multi-audio-station` | `Previous image`, `Next image` |
-| `label-description` | The button showing a station's description, on `sc-page-multi-audio-station` | `Description` |
-| `label-images`, `label-list` | The tabs of `sc-page-tabbed-station-list` | `Images`, `List` |
-
 The library exports this list as the `TranslationKey` type, see [UI components](../library/ui.md#texts).
 
 ### When a text is missing
@@ -85,16 +69,7 @@ Copy this and translate it. The two demo files ([Animals](https://smartcompanion
   { "language": "de", "key": "enter-pin",      "value": "Bitte geben Sie den PIN-Code ein, den Sie an der Kassa erhalten haben." },
   { "language": "de", "key": "pin-error",      "value": "Der PIN-Code ist nicht korrekt." },
   { "language": "de", "key": "no-internet",    "value": "Der Audioguide konnte nicht geladen werden" },
-  { "language": "de", "key": "try-again",      "value": "Erneut versuchen" },
-
-  { "language": "de", "key": "label-play",     "value": "Abspielen" },
-  { "language": "de", "key": "label-pause",    "value": "Pausieren" },
-  { "language": "de", "key": "label-previous", "value": "Zurück" },
-  { "language": "de", "key": "label-next",     "value": "Weiter" },
-  { "language": "de", "key": "label-position", "value": "Wiedergabeposition" },
-  { "language": "de", "key": "label-delete",   "value": "Löschen" },
-  { "language": "de", "key": "label-confirm",  "value": "Bestätigen" },
-  { "language": "de", "key": "label-menu",     "value": "Menü" }
+  { "language": "de", "key": "try-again",      "value": "Erneut versuchen" }
 ]
 ```
 

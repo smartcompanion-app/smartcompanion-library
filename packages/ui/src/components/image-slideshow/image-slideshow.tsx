@@ -17,21 +17,12 @@ export class ImageSlideshow {
    */
   @Prop() images: string[] = [];
 
-  /** Screen reader name of the button showing the previous image */
-  @Prop() previousLabel: string = 'Previous image';
-
-  /** Screen reader name of the button showing the next image */
-  @Prop() nextLabel: string = 'Next image';
-
   componentDidLoad() {
     this.imagesList = new Swiper(this.el.shadowRoot?.querySelector('#slideshow') as HTMLElement, {
       modules: [A11y, Navigation],
       loop: true,
-      // makes the arrows buttons a keyboard reaches, with these names
-      a11y: {
-        prevSlideMessage: this.previousLabel,
-        nextSlideMessage: this.nextLabel,
-      },
+      // makes the arrows buttons a keyboard reaches, named in English
+      a11y: { prevSlideMessage: 'Previous image', nextSlideMessage: 'Next image' },
       navigation: {
         nextEl: this.el.shadowRoot?.querySelector('#slideshow-next') as HTMLElement,
         prevEl: this.el.shadowRoot?.querySelector('#slideshow-prev') as HTMLElement,

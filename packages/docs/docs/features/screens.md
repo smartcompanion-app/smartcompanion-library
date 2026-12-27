@@ -29,7 +29,7 @@ From here the app goes to the language screen, the PIN screen, the stations, or 
 
 ## Language
 
-A list of the languages in your `languages` array, each labelled in its own language — and marked as such, so a screen reader pronounces `Italiano` in Italian.
+A list of the languages in your `languages` array, each labelled in its own language.
 
 Shown on first launch when you offer more than one language, and reachable later from the menu's language item. With a single language, or a link carrying `?language=`, it is skipped — see [Languages](../content/languages.md#how-a-language-gets-chosen).
 
@@ -78,7 +78,7 @@ On tablets and desktops the menu becomes a permanent side pane, from Ionic's `md
 
 The library checks every page with [axe-core](https://github.com/dequelabs/axe-core), against WCAG 2.2 AA, and records the issues each page has today.
 
-Every button of the default app's screens has a name a screen reader announces — play, pause, previous, next, delete, confirm, menu — and the loading screen announces that it is loading. The names are English unless your data has [label texts](../content/ui-texts.md#screen-reader-labels) for the language. The page's language follows the visitor's choice, so a screen reader reads the content with the right voice, and the browser offers a translation only from the language actually shown. The gap left:
+Every button of the default app's screens has a name a screen reader announces — play, pause, previous, next, delete, confirm, menu — and the loading screen announces that it is loading. The names are English in every language for now. The gap left:
 
 - **Pictures are announced without a description.** The data format has no field for alternative text, so station images have none.
 

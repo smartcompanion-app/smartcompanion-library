@@ -38,12 +38,6 @@ export class PageLoading {
    */
   @Prop() homeRoute: string = '/stations/default';
 
-  /**
-   * The loading text, and what a screen reader announces for the spinner and
-   * the progress bar. The texts of the data are not loaded yet on this page.
-   */
-  @Prop() loadingLabel: string = 'Loading';
-
   /** The service facade instance */
   @Prop() facade: PageLoadingFacade;
 
@@ -87,15 +81,13 @@ export class PageLoading {
           </div>
           <div id="loading-info">
             {this.progress >= 1 ? (
-              <ion-spinner color={this.spinnerColor} role="progressbar" aria-label={this.loadingLabel}></ion-spinner>
+              <ion-spinner color={this.spinnerColor} role="progressbar" aria-label="Loading"></ion-spinner>
             ) : (
               [
                 <ion-text color={this.loadingTextColor}>
-                  <h4>
-                    {this.loadingLabel} {this.progress >= 1 ? '' : Math.trunc(this.progress * 100) + '%'}
-                  </h4>
+                  <h4>Loading {this.progress >= 1 ? '' : Math.trunc(this.progress * 100) + '%'}</h4>
                 </ion-text>,
-                <ion-progress-bar color={this.progressBarColor} value={this.progress} aria-label={this.loadingLabel}></ion-progress-bar>,
+                <ion-progress-bar color={this.progressBarColor} value={this.progress} aria-label="Loading"></ion-progress-bar>,
               ]
             )}
           </div>

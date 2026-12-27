@@ -15,16 +15,6 @@ export class PlayerControls {
   @Prop() duration: number = 0;
   /** Whether the controls are disabled */
   @Prop() disabled: boolean = false;
-  /** Screen reader name of the previous button */
-  @Prop() previousLabel: string = 'Previous';
-  /** Screen reader name of the next button */
-  @Prop() nextLabel: string = 'Next';
-  /** Screen reader name of the play/pause button while paused */
-  @Prop() playLabel: string = 'Play';
-  /** Screen reader name of the play/pause button while playing */
-  @Prop() pauseLabel: string = 'Pause';
-  /** Screen reader name of the position slider */
-  @Prop() positionLabel: string = 'Playback position';
 
   /** Emitted when the previous button is pressed */
   @Event() prev: EventEmitter<void>;
@@ -67,26 +57,26 @@ export class PlayerControls {
     return (
       <Host id="player">
         <div id="player-controls">
-          <ion-fab-button data-testid="player-prev-button" aria-label={this.previousLabel} onClick={this.handlePrev}>
+          <ion-fab-button data-testid="player-prev-button" aria-label="Previous" onClick={this.handlePrev}>
             <ion-icon name="play-skip-back" aria-hidden="true"></ion-icon>
           </ion-fab-button>
           <ion-fab-button
             id="player-controls-play"
             data-testid="player-play-button"
-            aria-label={this.playing ? this.pauseLabel : this.playLabel}
+            aria-label={this.playing ? 'Pause' : 'Play'}
             disabled={this.disabled}
             onClick={this.handlePlayPause}
           >
             <ion-icon name={this.playing ? 'pause' : 'play'} aria-hidden="true"></ion-icon>
           </ion-fab-button>
-          <ion-fab-button data-testid="player-next-button" aria-label={this.nextLabel} onClick={this.handleNext}>
+          <ion-fab-button data-testid="player-next-button" aria-label="Next" onClick={this.handleNext}>
             <ion-icon name="play-skip-forward" aria-hidden="true"></ion-icon>
           </ion-fab-button>
         </div>
         <div id="player-position">
           <ion-range
             data-testid="player-range-slider"
-            aria-label={this.positionLabel}
+            aria-label="Playback position"
             onIonKnobMoveStart={this.handleKnobMoveStart}
             onIonKnobMoveEnd={this.handleKnobMoveEnd}
             onChange={this.handleChange}

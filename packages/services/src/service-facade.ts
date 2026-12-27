@@ -45,8 +45,6 @@ export class ServiceFacade {
   protected audioPlayerService?: AudioPlayerService;
   protected loadServiceFactory?: () => LoadService;
   protected loadService?: LoadService;
-  /** The `lang` of the page before a language was applied, see applyDocumentLanguage() */
-  protected documentLanguage?: string;
 
   constructor(
     storage: Storage = new BrowserStorage(),
@@ -97,27 +95,7 @@ export class ServiceFacade {
   }
 
   getLanguageService(): LanguageService {
-    if (this.languageService === undefined) {
-      this.languageService = new LanguageService(this.storage);
-      this.applyDocumentLanguage(this.languageService.getCurrentLanguage());
-      this.languageService.addChangeListener(language => this.applyDocumentLanguage(language));
-    }
-    return this.languageService;
-  }
-
-  /**
-   * The `lang` of the page follows the chosen language: screen readers pick
-   * their voice by it, and browsers decide by it whether to offer a
-   * translation. However the language is set -- restored on start, chosen by
-   * the visitor, from `?language=`, or the only one -- it goes through the
-   * LanguageService. Without a language, the page keeps or gets back the
-   * `lang` of the app's index.html.
-   */
-  protected applyDocumentLanguage(language: string) {
-    const root = globalThis.document?.documentElement;
-    if (root === undefined) return;
-    this.documentLanguage ??= root.lang;
-    root.lang = language !== '' ? language : this.documentLanguage;
+    return (this.languageService ??= new LanguageService(this.storage));
   }
 
   getPinService(): PinService {

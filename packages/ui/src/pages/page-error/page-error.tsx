@@ -23,7 +23,7 @@ export class PageError {
       <ion-content>
         <div id="error-page">
           <div id="error-page-icon">
-            <ion-icon name="radio-outline"></ion-icon>
+            <ion-icon name="radio-outline" aria-hidden="true"></ion-icon>
           </div>
           <div>
             <ion-text>
@@ -32,7 +32,7 @@ export class PageError {
           </div>
           <div>
             <ion-button onClick={this.tryAgain}>
-              <ion-icon slot="start" name="refresh-circle"></ion-icon>
+              <ion-icon slot="start" name="refresh-circle" aria-hidden="true"></ion-icon>
               {this.facade.__('try-again')}
             </ion-button>
           </div>

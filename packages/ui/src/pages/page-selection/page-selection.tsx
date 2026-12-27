@@ -79,7 +79,7 @@ export class PageSelection {
         </ion-header>
         <ion-content fullscreen={true}>
           <div slot="fixed" class="station-selection-content">
-            <div data-testid="numpad-input" class="numpad-input">
+            <div data-testid="numpad-input" class="numpad-input" aria-live="polite">
               {this.input}
             </div>
             <sc-numpad full onConfirm={this.checkStation} onDelete={this.clearLastInput} onNumber={this.handleNumber} />

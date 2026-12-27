@@ -16,9 +16,9 @@ exports[`render page tabbed station list 1`] = `
           </ion-toolbar>
         </ion-header>
         <ion-content class="station-image-list">
-          <ion-list>
-            <ion-card>
-              <ion-item button lines="none">
+          <div class="station-image-list-cards" role="list">
+            <ion-card role="listitem">
+              <ion-item lines="none">
                 <ion-avatar slot="start">
                   <sc-station-icon class="hydrated">
                     <mock:shadow-root>
@@ -54,8 +54,8 @@ exports[`render page tabbed station list 1`] = `
                 </ion-button>
               </ion-card-content>
             </ion-card>
-            <ion-card>
-              <ion-item button lines="none">
+            <ion-card role="listitem">
+              <ion-item lines="none">
                 <ion-avatar slot="start">
                   <sc-station-icon class="hydrated">
                     <mock:shadow-root>
@@ -91,8 +91,8 @@ exports[`render page tabbed station list 1`] = `
                 </ion-button>
               </ion-card-content>
             </ion-card>
-            <ion-card>
-              <ion-item button lines="none">
+            <ion-card role="listitem">
+              <ion-item lines="none">
                 <ion-avatar slot="start">
                   <sc-station-icon class="hydrated">
                     <mock:shadow-root>
@@ -128,7 +128,7 @@ exports[`render page tabbed station list 1`] = `
                 </ion-button>
               </ion-card-content>
             </ion-card>
-          </ion-list>
+          </div>
         </ion-content>
       </sc-page-station-image-list>
     </ion-tab>
@@ -229,11 +229,11 @@ exports[`render page tabbed station list 1`] = `
       </sc-page-station-list>
     </ion-tab>
     <ion-tab-bar slot="bottom">
-      <ion-tab-button selected tab="tab-images">
-        <ion-icon name="images"></ion-icon>
+      <ion-tab-button selected tab="tab-images" aria-label="Images">
+        <ion-icon name="images" aria-hidden="true"></ion-icon>
       </ion-tab-button>
-      <ion-tab-button tab="tab-list">
-        <ion-icon name="list"></ion-icon>
+      <ion-tab-button tab="tab-list" aria-label="List">
+        <ion-icon name="list" aria-hidden="true"></ion-icon>
       </ion-tab-button>
     </ion-tab-bar>
   </ion-tabs>

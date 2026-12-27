@@ -76,13 +76,13 @@ On tablets and desktops the menu becomes a permanent side pane, from Ionic's `md
 
 ## Accessibility
 
-The library checks every page with [axe-core](https://github.com/dequelabs/axe-core), against WCAG 2.2 AA, and records the issues each page has today. For the screens of the default app, the gaps a screen-reader user meets are:
+The library checks every page with [axe-core](https://github.com/dequelabs/axe-core), against WCAG 2.2 AA, and records the issues each page has today.
 
-- **Pictures are announced without a description.** The data format has no field for alternative text, so station images and the logo have none.
-- **The icon buttons have no names** — previous, play/pause and next on the stations screen, delete and confirm on the keypad, and the menu button. A screen reader announces them as unnamed buttons.
-- **The loading spinner** has no name.
+Every button of the default app's screens has a name a screen reader announces — play, pause, previous, next, delete, confirm, menu — and the loading screen announces that it is loading. The names are English in every language for now. The gap left:
 
-The language screen has no known issues. The full list, per page, is in [UI components](../library/ui.md#accessibility).
+- **Pictures are announced without a description.** The data format has no field for alternative text, so station images have none.
+
+The full list, per page, is in [UI components](../library/ui.md#accessibility).
 
 Two things are up to you:
 

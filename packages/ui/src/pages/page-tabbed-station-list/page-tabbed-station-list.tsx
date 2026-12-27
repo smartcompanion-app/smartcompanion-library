@@ -43,11 +43,11 @@ export class PageTabbedStationList {
             <sc-page-station-list class="ion-page" facade={this.facade} tourId={this.tourId} headerBackgroundColor={this.headerBackgroundColor} />
           </ion-tab>
           <ion-tab-bar slot="bottom">
-            <ion-tab-button selected tab="tab-images">
-              <ion-icon name="images"></ion-icon>
+            <ion-tab-button selected tab="tab-images" aria-label="Images">
+              <ion-icon name="images" aria-hidden="true"></ion-icon>
             </ion-tab-button>
-            <ion-tab-button tab="tab-list">
-              <ion-icon name="list"></ion-icon>
+            <ion-tab-button tab="tab-list" aria-label="List">
+              <ion-icon name="list" aria-hidden="true"></ion-icon>
             </ion-tab-button>
           </ion-tab-bar>
         </ion-tabs>

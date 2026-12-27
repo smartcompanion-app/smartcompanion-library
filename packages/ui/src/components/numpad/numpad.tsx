@@ -64,15 +64,15 @@ export class Numpad {
         <ion-fab-button data-testid="numpad-button-9" data-value="9" onClick={this.handleNumber}>
           9
         </ion-fab-button>
-        <ion-fab-button data-testid="numpad-button-delete" onClick={this.handleDelete}>
-          <ion-icon name="backspace-outline"></ion-icon>
+        <ion-fab-button data-testid="numpad-button-delete" aria-label="Delete" onClick={this.handleDelete}>
+          <ion-icon name="backspace-outline" aria-hidden="true"></ion-icon>
         </ion-fab-button>
         <ion-fab-button data-testid="numpad-button-0" data-value="0" onClick={this.handleNumber}>
           0
         </ion-fab-button>
         {this.full && (
-          <ion-fab-button data-testid="numpad-button-confirm" onClick={this.handleConfirm}>
-            <ion-icon name="send-outline"></ion-icon>
+          <ion-fab-button data-testid="numpad-button-confirm" aria-label="Confirm" onClick={this.handleConfirm}>
+            <ion-icon name="send-outline" aria-hidden="true"></ion-icon>
           </ion-fab-button>
         )}
       </Host>

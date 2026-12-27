@@ -61,7 +61,7 @@ export class PageTourList {
                 <div class="tour-actions">
                   <div>
                     <span class="info">
-                      <ion-icon name="time-outline"></ion-icon> <strong>{tour.duration}</strong>
+                      <ion-icon name="time-outline" aria-hidden="true"></ion-icon> <strong>{tour.duration}</strong>
                     </span>
                   </div>
                   <div class="right">

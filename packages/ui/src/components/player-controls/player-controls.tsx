@@ -57,19 +57,26 @@ export class PlayerControls {
     return (
       <Host id="player">
         <div id="player-controls">
-          <ion-fab-button data-testid="player-prev-button" onClick={this.handlePrev}>
-            <ion-icon name="play-skip-back"></ion-icon>
+          <ion-fab-button data-testid="player-prev-button" aria-label="Previous" onClick={this.handlePrev}>
+            <ion-icon name="play-skip-back" aria-hidden="true"></ion-icon>
           </ion-fab-button>
-          <ion-fab-button id="player-controls-play" data-testid="player-play-button" disabled={this.disabled} onClick={this.handlePlayPause}>
-            <ion-icon name={this.playing ? 'pause' : 'play'}></ion-icon>
+          <ion-fab-button
+            id="player-controls-play"
+            data-testid="player-play-button"
+            aria-label={this.playing ? 'Pause' : 'Play'}
+            disabled={this.disabled}
+            onClick={this.handlePlayPause}
+          >
+            <ion-icon name={this.playing ? 'pause' : 'play'} aria-hidden="true"></ion-icon>
           </ion-fab-button>
-          <ion-fab-button data-testid="player-next-button" onClick={this.handleNext}>
-            <ion-icon name="play-skip-forward"></ion-icon>
+          <ion-fab-button data-testid="player-next-button" aria-label="Next" onClick={this.handleNext}>
+            <ion-icon name="play-skip-forward" aria-hidden="true"></ion-icon>
           </ion-fab-button>
         </div>
         <div id="player-position">
           <ion-range
             data-testid="player-range-slider"
+            aria-label="Playback position"
             onIonKnobMoveStart={this.handleKnobMoveStart}
             onIonKnobMoveEnd={this.handleKnobMoveEnd}
             onChange={this.handleChange}

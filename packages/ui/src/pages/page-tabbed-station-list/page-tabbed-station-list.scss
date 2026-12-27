@@ -3,7 +3,8 @@ sc-page-tabbed-station-list {
   sc-page-station-list {
     min-height: 100%;
   }
-  ion-list {
+  ion-list,
+  .station-image-list-cards {
     margin-bottom: 56px;
   }
 }

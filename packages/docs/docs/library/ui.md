@@ -89,14 +89,14 @@ The list is exported as the `TranslationKey` type. Keys an app uses in its own c
 
 ## Accessibility
 
-Every component and page is checked with axe-core in the library's tests, and the issues each has today are recorded — see [Development](./development.md#accessibility). The known ones, in short:
+Every component and page is checked with axe-core in the library's tests, and the issues each has today are recorded — see [Development](./development.md#accessibility).
 
-- **Images have no alternative text** — station pictures, the slideshow, the loading page's logo.
-- **Icon-only buttons have no accessible name** — the player's previous, play/pause and next, the numpad's delete and confirm, the menu button, and the multi-track page's info button. Their icons are not hidden from screen readers either.
-- **The tabbed station list's tabs** have no accessible names, and the image list's list structure is incomplete.
-- **The loading spinner** has no accessible name.
+Every button has a name a screen reader announces, icons are hidden from screen readers, and the loading spinner and progress bar are named. The names are English in every language for now. The known issues left:
 
-`sc-page-language`, `sc-page-station-list`, `sc-page-map`, `sc-marquee` and `sc-station-icon` have no known violations. Contrast is checked against Ionic's default palette only — an app with its own colours checks its own.
+- **Station pictures have no alternative text** — on the station pages, in the image list and in the slideshow. The data format has no field for it yet.
+- **The loading page's scroll area** is not reachable by keyboard; it holds nothing to scroll to.
+
+The other twelve components and pages have no known violations. Contrast is checked against Ionic's default palette only — an app with its own colours checks its own.
 
 ## Theming
 

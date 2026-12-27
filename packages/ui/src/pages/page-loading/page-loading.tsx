@@ -74,20 +74,20 @@ export class PageLoading {
         <div id="loading">
           <div id="loading-image">
             {this.imageDark !== undefined && this.imageDark !== '' ? (
-              [<img class="loading-image-light" src={this.image} />, <img class="loading-image-dark" src={this.imageDark} />]
+              [<img class="loading-image-light" src={this.image} alt="" />, <img class="loading-image-dark" src={this.imageDark} alt="" />]
             ) : (
-              <img src={this.image} />
+              <img src={this.image} alt="" />
             )}
           </div>
           <div id="loading-info">
             {this.progress >= 1 ? (
-              <ion-spinner color={this.spinnerColor}></ion-spinner>
+              <ion-spinner color={this.spinnerColor} role="progressbar" aria-label="Loading"></ion-spinner>
             ) : (
               [
                 <ion-text color={this.loadingTextColor}>
                   <h4>Loading {this.progress >= 1 ? '' : Math.trunc(this.progress * 100) + '%'}</h4>
                 </ion-text>,
-                <ion-progress-bar color={this.progressBarColor} value={this.progress}></ion-progress-bar>,
+                <ion-progress-bar color={this.progressBarColor} value={this.progress} aria-label="Loading"></ion-progress-bar>,
               ]
             )}
           </div>

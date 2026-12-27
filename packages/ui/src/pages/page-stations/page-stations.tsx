@@ -173,14 +173,18 @@ export class PageStations extends Mixin(audioPlayerComponent) {
         <ion-header class="ion-no-border">
           <ion-toolbar class="ion-hide-md-up">
             <ion-buttons slot="start">
-              <ion-fab-button color="light" size="small" onClick={this.openMenu}>
-                <ion-icon color="primary" name="menu-outline"></ion-icon>
+              <ion-fab-button color="light" size="small" aria-label="Menu" onClick={this.openMenu}>
+                <ion-icon color="primary" name="menu-outline" aria-hidden="true"></ion-icon>
               </ion-fab-button>
             </ion-buttons>
             <ion-buttons slot="end">
               {this.enableSwitchAudioOutput && (
-                <ion-fab-button color="light" size="small" onClick={this.handleToggleOutput}>
-                  {this.earpiece ? <ion-icon color="primary" name="volume-medium-outline"></ion-icon> : <ion-icon color="primary" src="assets/earpiece.svg"></ion-icon>}
+                <ion-fab-button color="light" size="small" aria-label={this.earpiece ? 'Play through the speaker' : 'Play through the earpiece'} onClick={this.handleToggleOutput}>
+                  {this.earpiece ? (
+                    <ion-icon color="primary" name="volume-medium-outline" aria-hidden="true"></ion-icon>
+                  ) : (
+                    <ion-icon color="primary" src="assets/earpiece.svg" aria-hidden="true"></ion-icon>
+                  )}
                 </ion-fab-button>
               )}
             </ion-buttons>

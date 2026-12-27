@@ -67,7 +67,9 @@ export class PagePin {
         <div id="pin">
           <div id="pin-help">
             <p>{this.facade.__('enter-pin')}</p>
-            <p class="error">{this.error ? this.facade.__('pin-error') : ''}</p>
+            <p class="error" role="alert">
+              {this.error ? this.facade.__('pin-error') : ''}
+            </p>
           </div>
           <div id="pin-entry" class={{ shake: this.error }}>
             {[1, 2, 3, 4].map(position => (

@@ -11,7 +11,14 @@ const config = {
   },
   // maplibre-gl's dist, which holds the map's worker, at the asset path
   // preview.ts sets (see the copy task in stencil.config.ts)
-  staticDirs: ["./public", { from: dirname(require.resolve("maplibre-gl/dist/maplibre-gl-worker.mjs")), to: "/page-map/assets" }],
+  // The docs site's logo, favicon and fonts for the SmartCompanion theme of
+  // Storybook's own UI (manager.ts, manager-head.html), so there is one copy.
+  staticDirs: [
+    "./public",
+    { from: dirname(require.resolve("maplibre-gl/dist/maplibre-gl-worker.mjs")), to: "/page-map/assets" },
+    { from: "../../docs/static/img", to: "/brand" },
+    { from: "../../docs/static/fonts", to: "/brand/fonts" },
+  ],
 };
 
 export default config;

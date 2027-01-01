@@ -15,7 +15,6 @@ const preview: Preview = {
   globalTypes: {
     theme: {
       description: 'Color theme',
-      defaultValue: 'light',
       toolbar: {
         title: 'Theme',
         icon: 'circlehollow',
@@ -52,6 +51,7 @@ const preview: Preview = {
   },
 
   initialGlobals: {
+    theme: 'light',
     viewport: { value: 'mobile-sm', isRotated: false },
   },
 };

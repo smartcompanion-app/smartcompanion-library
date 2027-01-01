@@ -103,7 +103,7 @@
     "@smartcompanion/data": "^2.6.0",
     "@smartcompanion/services": "^2.6.0",
     "@stencil/core": "^4.45.8",
-    "@stencil/storybook-plugin": "^0.7.1",
+    "@stencil/storybook-plugin": "^1.1.1",
     "@stencil/vitest": "^1.16.3",
     "@types/node": "^26.6.12",
     "@vitest/browser-playwright": "^5.1.1",
